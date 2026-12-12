@@ -1,0 +1,50 @@
+
+{
+  "test_cases": [
+    
+    {
+      "test_id": "TC02_review_distribution",
+      "query": "What is the overall distribution of review scores?",
+      "description": "Analyze the distribution of customer review ratings.",
+      "expected_report_sections": [
+        "executive_summary",
+        "key_findings",
+        "conclusion"
+      ]
+    },
+    {
+      "test_id": "TC03_delivery_rating_association",
+      "query": "Is delivery delay associated with lower review scores?",
+      "description": "Investigate the relationship between delivery timeliness and review ratings.",
+      "expected_report_sections": [
+        "executive_summary",
+        "key_findings",
+        "statistical_evidence",
+        "conclusion"
+      ]
+    },
+    {
+      "test_id": "TC04_category_revenue",
+      "query": "Which product categories generate the most revenue?",
+      "description": "Identify the highest-revenue product categories.",
+      "expected_report_sections": [
+        "executive_summary",
+        "key_findings",
+        "business_implications",
+        "conclusion"
+      ]
+    },
+    {
+      "test_id": "TC05_delivery_performance",
+      "query": "What factors are associated with poor delivery performance?",
+      "description": "Investigate business and operational factors associated with poor delivery performance.",
+      "expected_report_sections": [
+        "executive_summary",
+        "key_findings",
+        "statistical_evidence",
+        "recommendations",
+        "conclusion"
+      ]
+    }
+  ]
+}

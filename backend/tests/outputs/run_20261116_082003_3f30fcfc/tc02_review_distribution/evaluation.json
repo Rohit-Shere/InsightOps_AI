@@ -1,0 +1,38 @@
+{
+    "test_id": "TC02_review_distribution",
+    "query": "What is the overall distribution of review scores?",
+    "test_outcome": "passed",
+    "checks": {
+        "execution_completed": true,
+        "validation_passed": true,
+        "report_generated": true,
+        "required_sections_present": true,
+        "no_unhandled_exception": true
+    },
+    "expected_report_sections": [
+        "executive_summary",
+        "key_findings",
+        "conclusion"
+    ],
+    "actual_report_sections": [
+        "report_title",
+        "executive_summary",
+        "key_findings",
+        "statistical_evidence",
+        "business_implications",
+        "recommendations",
+        "limitations",
+        "conclusion"
+    ],
+    "missing_report_sections": [],
+    "execution_status": "completed",
+    "validation_status": "passed",
+    "completed_agents": [
+        "business_analyst",
+        "evidence_validator",
+        "report_generator"
+    ],
+    "tool_call_count": 2,
+    "tool_result_count": 2,
+    "exception": null
+}

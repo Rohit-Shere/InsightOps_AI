@@ -1,0 +1,944 @@
+{
+    "user_query": "What factors are associated with poor delivery performance?",
+    "messages": [
+        {
+            "content": "What factors are associated with poor delivery performance?",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "human",
+            "name": null,
+            "id": "f36ed0f1-7fff-4e8d-a38e-6b2fba3a837e"
+        },
+        {
+            "content": "Delivery performance is evaluated using business domain analysis to surface key operational variables, followed by statistical validation to measure significant associations with delays and low ratings.",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "ai",
+            "name": null,
+            "id": "14290006-bde3-4179-8949-a55fd4a08359",
+            "tool_calls": [],
+            "invalid_tool_calls": [],
+            "usage_metadata": null
+        }
+    ],
+    "intent": "delivery_performance_factor_analysis",
+    "execution_plan": [
+        {
+            "agent": "business_analyst",
+            "objective": "Identify patterns and business operational indicators associated with delivery delays and poor fulfillment times across orders, sellers, and customer reviews.",
+            "tool_categories": [
+                "marketplace",
+                "sellers",
+                "reviews"
+            ],
+            "datasets": [
+                "order_performance",
+                "seller_performance",
+                "review_delivery"
+            ]
+        },
+        {
+            "agent": "statistical_analyst",
+            "objective": "Perform statistical tests and correlation analysis comparing delayed versus on-time orders against operational metrics like transit duration, seller handling time, and review scores.",
+            "tool_categories": [
+                "statistics"
+            ],
+            "datasets": [
+                "order_performance",
+                "review_delivery"
+            ]
+        },
+        {
+            "agent": "evidence_validator",
+            "objective": "Validate analytical findings, calculations, data quality and supporting evidence.",
+            "tool_categories": [],
+            "datasets": []
+        },
+        {
+            "agent": "report_generator",
+            "objective": "Prepare the final business report using validated findings and evidence.",
+            "tool_categories": [],
+            "datasets": []
+        }
+    ],
+    "active_agents": [
+        "business_analyst",
+        "statistical_analyst",
+        "evidence_validator",
+        "report_generator"
+    ],
+    "current_agent": "report_generator",
+    "next_agent": "END",
+    "current_task": {},
+    "selected_tool_categories": [
+        "marketplace",
+        "sellers",
+        "reviews",
+        "statistics"
+    ],
+    "selected_datasets": [
+        "order_performance",
+        "seller_performance",
+        "review_delivery"
+    ],
+    "data_caveats": [],
+    "tool_calls": [
+        {
+            "agent": "business_analyst",
+            "tool_name": "get_marketplace_overview",
+            "arguments": {},
+            "tool_call_id": "call_11056074116978273747"
+        },
+        {
+            "agent": "business_analyst",
+            "tool_name": "get_monthly_marketplace_performance",
+            "arguments": {},
+            "tool_call_id": "call_11056074116978273404"
+        },
+        {
+            "agent": "business_analyst",
+            "tool_name": "get_review_delivery_relationship_tool",
+            "arguments": {},
+            "tool_call_id": "call_11056074116978273061"
+        },
+        {
+            "agent": "business_analyst",
+            "tool_name": "get_seller_delivery_performance_tool",
+            "arguments": {
+                "limit": 20
+            },
+            "tool_call_id": "call_11056074116978272718"
+        },
+        {
+            "agent": "business_analyst",
+            "tool_name": "get_seller_performance_summary_tool",
+            "arguments": {},
+            "tool_call_id": "call_11056074116978272375"
+        },
+        {
+            "agent": "business_analyst",
+            "tool_name": "get_review_monthly_trend_tool",
+            "arguments": {
+                "start_date": "2017-01-01",
+                "end_date": "2018-09-01"
+            },
+            "tool_call_id": "call_12187692750916931138"
+        },
+        {
+            "agent": "business_analyst",
+            "tool_name": "get_seller_overview_tool",
+            "arguments": {},
+            "tool_call_id": "call_1424986596001364796"
+        },
+        {
+            "agent": "business_analyst",
+            "tool_name": "get_top_sellers_tool",
+            "arguments": {
+                "limit": 10,
+                "metric": "total_orders"
+            },
+            "tool_call_id": "call_15302480347026138952"
+        },
+        {
+            "agent": "statistical_analyst",
+            "tool_name": "inspect_statistical_dataset",
+            "arguments": {
+                "dataset_name": "order_performance"
+            },
+            "tool_call_id": "call_2801530106674833299"
+        },
+        {
+            "agent": "statistical_analyst",
+            "tool_name": "inspect_statistical_dataset",
+            "arguments": {
+                "dataset_name": "review_delivery"
+            },
+            "tool_call_id": "call_2801530106674831842"
+        },
+        {
+            "agent": "statistical_analyst",
+            "tool_name": "run_group_comparison",
+            "arguments": {
+                "group_column": "is_late_delivery",
+                "group2_value": "False",
+                "group1_value": "True",
+                "target_column": "delivery_days",
+                "method": "mannwhitney",
+                "dataset_name": "order_performance"
+            },
+            "tool_call_id": "call_14624866694637038752"
+        },
+        {
+            "agent": "statistical_analyst",
+            "tool_name": "run_group_comparison",
+            "arguments": {
+                "target_column": "average_review_score",
+                "dataset_name": "order_performance",
+                "group1_value": "True",
+                "group2_value": "False",
+                "group_column": "is_late_delivery",
+                "method": "mannwhitney"
+            },
+            "tool_call_id": "call_14624866694637038227"
+        },
+        {
+            "agent": "statistical_analyst",
+            "tool_name": "run_correlation_analysis",
+            "arguments": {
+                "method": "spearman",
+                "dataset_name": "order_performance",
+                "column2": "average_review_score",
+                "column1": "delivery_days"
+            },
+            "tool_call_id": "call_684545552729559959"
+        }
+    ],
+    "tool_results": [
+        {
+            "agent": "business_analyst",
+            "tool_name": "get_marketplace_overview",
+            "tool_call_id": "call_11056074116978273747",
+            "result": "{\"total_orders\": 99441.0, \"delivered_orders\": 96478.0, \"canceled_orders\": 625.0, \"unique_customers\": 96096.0, \"ordered_product_value\": 13591643.7, \"delivered_gmv\": 13221498.11, \"delivered_aov\": 137.04, \"eligible_delivered_orders\": 96470.0, \"late_orders\": 6534.0, \"late_delivery_rate\": 6.77, \"avg_delivery_days\": 12.56, \"cancellation_rate\": 0.63}"
+        },
+        {
+            "agent": "business_analyst",
+            "tool_name": "get_monthly_marketplace_performance",
+            "tool_call_id": "call_11056074116978273404",
+            "result": "[{'month': datetime.date(2016, 9, 1), 'total_orders': 4, 'delivered_orders': 1, 'canceled_orders': 2, 'unique_customers': 4, 'ordered_product_value': 267.36, 'delivered_gmv': 134.97, 'delivered_aov': 134.97, 'eligible_delivered_orders': 1, 'late_orders': 1, 'late_delivery_rate': 100.0, 'avg_delivery_days': 54.81, 'cancellation_rate': 50.0}, {'month': datetime.date(2016, 10, 1), 'total_orders': 324, 'delivered_orders': 265, 'canceled_orders': 24, 'unique_customers': 321, 'ordered_product_value': 49507.66, 'delivered_gmv': 40325.11, 'delivered_aov': 152.17, 'eligible_delivered_orders': 265, 'late_orders': 2, 'late_delivery_rate': 0.75, 'avg_delivery_days': 19.6, 'cancellation_rate': 7.41}, {'month': datetime.date(2016, 12, 1), 'total_orders': 1, 'delivered_orders': 1, 'canceled_orders': 0, 'unique_customers': 1, 'ordered_product_value': 10.9, 'delivered_gmv': 10.9, 'delivered_aov': 10.9, 'eligible_delivered_orders': 1, 'late_orders': 0, 'late_delivery_rate': 0.0, 'avg_delivery_days': 4.69, 'cancellation_rate': 0.0}, {'month': datetime.date(2017, 1, 1), 'total_orders': 800, 'delivered_orders': 750, 'canceled_orders': 3, 'unique_customers': 765, 'ordered_product_value': 120312.87, 'delivered_gmv': 111798.36, 'delivered_aov': 149.06, 'eligible_delivered_orders': 750, 'late_orders': 22, 'late_delivery_rate': 2.93, 'avg_delivery_days': 12.65, 'cancellation_rate': 0.38}, {'month': datetime.date(2017, 2, 1), 'total_orders': 1780, 'delivered_orders': 1653, 'canceled_orders': 17, 'unique_customers': 1755, 'ordered_product_value': 247303.02, 'delivered_gmv': 234223.4, 'delivered_aov': 141.7, 'eligible_delivered_orders': 1653, 'late_orders': 49, 'late_delivery_rate': 2.96, 'avg_delivery_days': 13.17, 'cancellation_rate': 0.96}, {'month': datetime.date(2017, 3, 1), 'total_orders': 2682, 'delivered_orders': 2546, 'canceled_orders': 33, 'unique_customers': 2642, 'ordered_product_value': 374344.3, 'delivered_gmv': 359198.85, 'delivered_aov': 141.08, 'eligible_delivered_orders': 2546, 'late_orders': 116, 'late_delivery_rate': 4.56, 'avg_delivery_days': 12.95, 'cancellation_rate': 1.23}, {'month': datetime.date(2017, 4, 1), 'total_orders': 2404, 'delivered_orders': 2303, 'canceled_orders': 18, 'unique_customers': 2372, 'ordered_product_value': 359927.23, 'delivered_gmv': 340669.68, 'delivered_aov': 147.92, 'eligible_delivered_orders': 2303, 'late_orders': 151, 'late_delivery_rate': 6.56, 'avg_delivery_days': 14.92, 'cancellation_rate': 0.75}, {'month': datetime.date(2017, 5, 1), 'total_orders': 3700, 'delivered_orders': 3546, 'canceled_orders': 29, 'unique_customers': 3625, 'ordered_product_value': 506071.14, 'delivered_gmv': 489338.25, 'delivered_aov': 138.0, 'eligible_delivered_orders': 3545, 'late_orders': 106, 'late_delivery_rate': 2.99, 'avg_delivery_days': 11.32, 'cancellation_rate': 0.78}, {'month': datetime.date(2017, 6, 1), 'total_orders': 3245, 'delivered_orders': 3135, 'canceled_orders': 16, 'unique_customers': 3180, 'ordered_product_value': 433038.6, 'delivered_gmv': 421923.37, 'delivered_aov': 134.58, 'eligible_delivered_orders': 3135, 'late_orders': 95, 'late_delivery_rate': 3.03, 'avg_delivery_days': 12.01, 'cancellation_rate': 0.49}, {'month': datetime.date(2017, 7, 1), 'total_orders': 4026, 'delivered_orders': 3872, 'canceled_orders': 28, 'unique_customers': 3947, 'ordered_product_value': 498031.48, 'delivered_gmv': 481604.52, 'delivered_aov': 124.38, 'eligible_delivered_orders': 3872, 'late_orders': 108, 'late_delivery_rate': 2.79, 'avg_delivery_days': 11.59, 'cancellation_rate': 0.7}, {'month': datetime.date(2017, 8, 1), 'total_orders': 4331, 'delivered_orders': 4193, 'canceled_orders': 27, 'unique_customers': 4246, 'ordered_product_value': 573971.68, 'delivered_gmv': 554699.7, 'delivered_aov': 132.29, 'eligible_delivered_orders': 4193, 'late_orders': 122, 'late_delivery_rate': 2.91, 'avg_delivery_days': 11.15, 'cancellation_rate': 0.62}, {'month': datetime.date(2017, 9, 1), 'total_orders': 4285, 'delivered_orders': 4150, 'canceled_orders': 20, 'unique_customers': 4212, 'ordered_product_value': 624401.69, 'delivered_gmv': 607399.67, 'delivered_aov': 146.36, 'eligible_delivered_orders': 4150, 'late_orders': 182, 'late_delivery_rate': 4.39, 'avg_delivery_days': 11.85, 'cancellation_rate': 0.47}, {'month': datetime.date(2017, 10, 1), 'total_orders': 4631, 'delivered_orders': 4478, 'canceled_orders': 26, 'unique_customers': 4561, 'ordered_product_value': 664219.43, 'delivered_gmv': 648247.65, 'delivered_aov': 144.76, 'eligible_delivered_orders': 4478, 'late_orders': 187, 'late_delivery_rate': 4.18, 'avg_delivery_days': 11.86, 'cancellation_rate': 0.56}, {'month': datetime.date(2017, 11, 1), 'total_orders': 7544, 'delivered_orders': 7289, 'canceled_orders': 37, 'unique_customers': 7430, 'ordered_product_value': 1010271.37, 'delivered_gmv': 987765.37, 'delivered_aov': 135.51, 'eligible_delivered_orders': 7288, 'late_orders': 904, 'late_delivery_rate': 12.4, 'avg_delivery_days': 15.16, 'cancellation_rate': 0.49}, {'month': datetime.date(2017, 12, 1), 'total_orders': 5673, 'delivered_orders': 5513, 'canceled_orders': 11, 'unique_customers': 5603, 'ordered_product_value': 743914.17, 'delivered_gmv': 726033.19, 'delivered_aov': 131.69, 'eligible_delivered_orders': 5513, 'late_orders': 411, 'late_delivery_rate': 7.46, 'avg_delivery_days': 15.39, 'cancellation_rate': 0.19}, {'month': datetime.date(2018, 1, 1), 'total_orders': 7269, 'delivered_orders': 7069, 'canceled_orders': 34, 'unique_customers': 7166, 'ordered_product_value': 950030.36, 'delivered_gmv': 924645.0, 'delivered_aov': 130.8, 'eligible_delivered_orders': 7069, 'late_orders': 403, 'late_delivery_rate': 5.7, 'avg_delivery_days': 14.08, 'cancellation_rate': 0.47}, {'month': datetime.date(2018, 2, 1), 'total_orders': 6728, 'delivered_orders': 6555, 'canceled_orders': 73, 'unique_customers': 6569, 'ordered_product_value': 844178.71, 'delivered_gmv': 826437.13, 'delivered_aov': 126.08, 'eligible_delivered_orders': 6555, 'late_orders': 926, 'late_delivery_rate': 14.13, 'avg_delivery_days': 16.95, 'cancellation_rate': 1.09}, {'month': datetime.date(2018, 3, 1), 'total_orders': 7211, 'delivered_orders': 7003, 'canceled_orders': 26, 'unique_customers': 7115, 'ordered_product_value': 983213.44, 'delivered_gmv': 953356.25, 'delivered_aov': 136.14, 'eligible_delivered_orders': 7003, 'late_orders': 1328, 'late_delivery_rate': 18.96, 'avg_delivery_days': 16.3, 'cancellation_rate': 0.36}, {'month': datetime.date(2018, 4, 1), 'total_orders': 6939, 'delivered_orders': 6798, 'canceled_orders': 15, 'unique_customers': 6882, 'ordered_product_value': 996647.75, 'delivered_gmv': 973534.09, 'delivered_aov': 143.21, 'eligible_delivered_orders': 6798, 'late_orders': 306, 'late_delivery_rate': 4.5, 'avg_delivery_days': 11.5, 'cancellation_rate': 0.22}, {'month': datetime.date(2018, 5, 1), 'total_orders': 6873, 'delivered_orders': 6749, 'canceled_orders': 24, 'unique_customers': 6814, 'ordered_product_value': 996517.68, 'delivered_gmv': 977544.69, 'delivered_aov': 144.84, 'eligible_delivered_orders': 6749, 'late_orders': 443, 'late_delivery_rate': 6.56, 'avg_delivery_days': 11.42, 'cancellation_rate': 0.35}, {'month': datetime.date(2018, 6, 1), 'total_orders': 6167, 'delivered_orders': 6099, 'canceled_orders': 18, 'unique_customers': 6128, 'ordered_product_value': 865124.31, 'delivered_gmv': 856077.86, 'delivered_aov': 140.36, 'eligible_delivered_orders': 6096, 'late_orders': 71, 'late_delivery_rate': 1.16, 'avg_delivery_days': 9.24, 'cancellation_rate': 0.29}, {'month': datetime.date(2018, 7, 1), 'total_orders': 6292, 'delivered_orders': 6159, 'canceled_orders': 41, 'unique_customers': 6230, 'ordered_product_value': 895507.22, 'delivered_gmv': 867953.46, 'delivered_aov': 140.92, 'eligible_delivered_orders': 6156, 'late_orders': 208, 'late_delivery_rate': 3.38, 'avg_delivery_days': 8.96, 'cancellation_rate': 0.65}, {'month': datetime.date(2018, 8, 1), 'total_orders': 6512, 'delivered_orders': 6351, 'canceled_orders': 84, 'unique_customers': 6460, 'ordered_product_value': 854686.33, 'delivered_gmv': 838576.64, 'delivered_aov': 132.04, 'eligible_delivered_orders': 6351, 'late_orders': 393, 'late_delivery_rate': 6.19, 'avg_delivery_days': 7.73, 'cancellation_rate': 1.29}, {'month': datetime.date(2018, 9, 1), 'total_orders': 16, 'delivered_orders': 0, 'canceled_orders': 15, 'unique_customers': 14, 'ordered_product_value': 145.0, 'delivered_gmv': 0.0, 'delivered_aov': nan, 'eligible_delivered_orders': 0, 'late_orders': 0, 'late_delivery_rate': nan, 'avg_delivery_days': nan, 'cancellation_rate': 93.75}, {'month': datetime.date(2018, 10, 1), 'total_orders': 4, 'delivered_orders': 0, 'canceled_orders': 4, 'unique_customers': 4, 'ordered_product_value': 0.0, 'delivered_gmv': 0.0, 'delivered_aov': nan, 'eligible_delivered_orders': 0, 'late_orders': 0, 'late_delivery_rate': nan, 'avg_delivery_days': nan, 'cancellation_rate': 100.0}]"
+        },
+        {
+            "agent": "business_analyst",
+            "tool_name": "get_review_delivery_relationship_tool",
+            "tool_call_id": "call_11056074116978273061",
+            "result": "[{\"delivery_group\": \"Late Delivery\", \"review_records\": 6409, \"unique_orders\": 6381, \"average_review_score\": 2.27, \"negative_reviews\": 4000, \"negative_review_percentage\": 62.41}, {\"delivery_group\": \"On-time Delivery\", \"review_records\": 89944, \"unique_orders\": 89443, \"average_review_score\": 4.29, \"negative_reviews\": 8346, \"negative_review_percentage\": 9.28}, {\"delivery_group\": \"Not Eligible / Unknown\", \"review_records\": 2871, \"unique_orders\": 2849, \"average_review_score\": 1.76, \"negative_reviews\": 2229, \"negative_review_percentage\": 77.64}]"
+        },
+        {
+            "agent": "business_analyst",
+            "tool_name": "get_seller_delivery_performance_tool",
+            "tool_call_id": "call_11056074116978272718",
+            "result": "[{\"seller_id\": \"685b870da5b52a710782c9c0fefbeb5b\", \"delivered_orders\": 2, \"eligible_delivered_orders\": 2, \"late_orders\": 2, \"late_delivery_rate\": 100.0, \"on_time_delivery_rate\": 0.0}, {\"seller_id\": \"d8dd176509baa37f359644d082bf7f7b\", \"delivered_orders\": 2, \"eligible_delivered_orders\": 2, \"late_orders\": 2, \"late_delivery_rate\": 100.0, \"on_time_delivery_rate\": 0.0}, {\"seller_id\": \"be1e9e378700cecaa4ebf71433d7915c\", \"delivered_orders\": 2, \"eligible_delivered_orders\": 2, \"late_orders\": 2, \"late_delivery_rate\": 100.0, \"on_time_delivery_rate\": 0.0}, {\"seller_id\": \"1352e06ae67b410cdae0b2a22361167b\", \"delivered_orders\": 2, \"eligible_delivered_orders\": 2, \"late_orders\": 2, \"late_delivery_rate\": 100.0, \"on_time_delivery_rate\": 0.0}, {\"seller_id\": \"e5bd51692380fd8cabb19b756b95e714\", \"delivered_orders\": 2, \"eligible_delivered_orders\": 2, \"late_orders\": 2, \"late_delivery_rate\": 100.0, \"on_time_delivery_rate\": 0.0}, {\"seller_id\": \"586a871d4f1221763fddb6ceefdeb95e\", \"delivered_orders\": 1, \"eligible_delivered_orders\": 1, \"late_orders\": 1, \"late_delivery_rate\": 100.0, \"on_time_delivery_rate\": 0.0}, {\"seller_id\": \"2a50b7ee5aebecc6fd0ff9784a4747d6\", \"delivered_orders\": 1, \"eligible_delivered_orders\": 1, \"late_orders\": 1, \"late_delivery_rate\": 100.0, \"on_time_delivery_rate\": 0.0}, {\"seller_id\": \"5ca5d579b5857ee8709479b1047cecc3\", \"delivered_orders\": 1, \"eligible_delivered_orders\": 1, \"late_orders\": 1, \"late_delivery_rate\": 100.0, \"on_time_delivery_rate\": 0.0}, {\"seller_id\": \"19484c79cef6c062cb177aa4ef2fcc3c\", \"delivered_orders\": 1, \"eligible_delivered_orders\": 1, \"late_orders\": 1, \"late_delivery_rate\": 100.0, \"on_time_delivery_rate\": 0.0}, {\"seller_id\": \"51a04a8a6bdcb23deccc82b0b80742cf\", \"delivered_orders\": 1, \"eligible_delivered_orders\": 1, \"late_orders\": 1, \"late_delivery_rate\": 100.0, \"on_time_delivery_rate\": 0.0}, {\"seller_id\": \"271b8923c6a549e02d3c9fd1f8c0422b\", \"delivered_orders\": 1, \"eligible_delivered_orders\": 1, \"late_orders\": 1, \"late_delivery_rate\": 100.0, \"on_time_delivery_rate\": 0.0}, {\"seller_id\": \"20f0aeea30bc3b8c4420be8ced4226c0\", \"delivered_orders\": 1, \"eligible_delivered_orders\": 1, \"late_orders\": 1, \"late_delivery_rate\": 100.0, \"on_time_delivery_rate\": 0.0}, {\"seller_id\": \"63704069d9bd3a75c1cf59babe56004a\", \"delivered_orders\": 1, \"eligible_delivered_orders\": 1, \"late_orders\": 1, \"late_delivery_rate\": 100.0, \"on_time_delivery_rate\": 0.0}, {\"seller_id\": \"13d95f0f6f73943d4ceffad0fc2cd32c\", \"delivered_orders\": 1, \"eligible_delivered_orders\": 1, \"late_orders\": 1, \"late_delivery_rate\": 100.0, \"on_time_delivery_rate\": 0.0}, {\"seller_id\": \"154bdf805377afea75a3bd158e9eab10\", \"delivered_orders\": 1, \"eligible_delivered_orders\": 1, \"late_orders\": 1, \"late_delivery_rate\": 100.0, \"on_time_delivery_rate\": 0.0}, {\"seller_id\": \"3da38366e7bd9baf6369071f782ecdf0\", \"delivered_orders\": 1, \"eligible_delivered_orders\": 1, \"late_orders\": 1, \"late_delivery_rate\": 100.0, \"on_time_delivery_rate\": 0.0}, {\"seller_id\": \"1f2eebc0e970fd3c463e4f5d9652687a\", \"delivered_orders\": 1, \"eligible_delivered_orders\": 1, \"late_orders\": 1, \"late_delivery_rate\": 100.0, \"on_time_delivery_rate\": 0.0}, {\"seller_id\": \"20d53aad4fe5ee93a64f8839609d3586\", \"delivered_orders\": 1, \"eligible_delivered_orders\": 1, \"late_orders\": 1, \"late_delivery_rate\": 100.0, \"on_time_delivery_rate\": 0.0}, {\"seller_id\": \"1b4b28463457a256e9a784ebe2a8f630\", \"delivered_orders\": 1, \"eligible_delivered_orders\": 1, \"late_orders\": 1, \"late_delivery_rate\": 100.0, \"on_time_delivery_rate\": 0.0}, {\"seller_id\": \"391bbd13b6452244774beff1824006ed\", \"delivered_orders\": 1, \"eligible_delivered_orders\": 1, \"late_orders\": 1, \"late_delivery_rate\": 100.0, \"on_time_delivery_rate\": 0.0}]"
+        },
+        {
+            "agent": "business_analyst",
+            "tool_name": "get_seller_performance_summary_tool",
+            "tool_call_id": "call_11056074116978272375",
+            "result": "[{\"total_sellers\": 3095, \"total_items_sold\": 112650.0, \"delivered_items\": 110197.0, \"seller_order_associations\": 100010.0, \"delivered_seller_order_associations\": 97819.0, \"delivered_gmv\": 13221498.11, \"avg_seller_freight_value\": 23.38, \"seller_customer_relationships\": 100010.0, \"eligible_seller_order_associations\": 97811.0, \"late_seller_order_associations\": 6547.0, \"late_delivery_rate\": 6.69, \"top_seller_id\": \"4869f7a5dfa277a7dca6462dcf3b52b2\", \"top_seller_gmv\": 226987.93, \"top_10_sellers_gmv_percentage\": 13.27}]"
+        },
+        {
+            "agent": "business_analyst",
+            "tool_name": "get_review_monthly_trend_tool",
+            "tool_call_id": "call_12187692750916931138",
+            "result": "[{'review_month': datetime.date(2017, 1, 1), 'total_review_records': 239, 'unique_reviews': 232, 'reviewed_orders': 237, 'average_review_score': 4.34, 'negative_reviews': 20, 'negative_review_percentage': 8.37}, {'review_month': datetime.date(2017, 2, 1), 'total_review_records': 1413, 'unique_reviews': 1392, 'reviewed_orders': 1405, 'average_review_score': 4.28, 'negative_reviews': 135, 'negative_review_percentage': 9.55}, {'review_month': datetime.date(2017, 3, 1), 'total_review_records': 2481, 'unique_reviews': 2459, 'reviewed_orders': 2468, 'average_review_score': 4.03, 'negative_reviews': 390, 'negative_review_percentage': 15.72}, {'review_month': datetime.date(2017, 4, 1), 'total_review_records': 2055, 'unique_reviews': 2036, 'reviewed_orders': 2049, 'average_review_score': 4.04, 'negative_reviews': 315, 'negative_review_percentage': 15.33}, {'review_month': datetime.date(2017, 5, 1), 'total_review_records': 3710, 'unique_reviews': 3670, 'reviewed_orders': 3686, 'average_review_score': 4.1, 'negative_reviews': 511, 'negative_review_percentage': 13.77}, {'review_month': datetime.date(2017, 6, 1), 'total_review_records': 3440, 'unique_reviews': 3393, 'reviewed_orders': 3409, 'average_review_score': 4.13, 'negative_reviews': 452, 'negative_review_percentage': 13.14}, {'review_month': datetime.date(2017, 7, 1), 'total_review_records': 3503, 'unique_reviews': 3460, 'reviewed_orders': 3481, 'average_review_score': 4.18, 'negative_reviews': 422, 'negative_review_percentage': 12.05}, {'review_month': datetime.date(2017, 8, 1), 'total_review_records': 4503, 'unique_reviews': 4442, 'reviewed_orders': 4464, 'average_review_score': 4.22, 'negative_reviews': 523, 'negative_review_percentage': 11.61}, {'review_month': datetime.date(2017, 9, 1), 'total_review_records': 4199, 'unique_reviews': 4153, 'reviewed_orders': 4170, 'average_review_score': 4.18, 'negative_reviews': 521, 'negative_review_percentage': 12.41}, {'review_month': datetime.date(2017, 10, 1), 'total_review_records': 4424, 'unique_reviews': 4389, 'reviewed_orders': 4400, 'average_review_score': 4.18, 'negative_reviews': 540, 'negative_review_percentage': 12.21}, {'review_month': datetime.date(2017, 11, 1), 'total_review_records': 4786, 'unique_reviews': 4738, 'reviewed_orders': 4758, 'average_review_score': 4.11, 'negative_reviews': 640, 'negative_review_percentage': 13.37}, {'review_month': datetime.date(2017, 12, 1), 'total_review_records': 7982, 'unique_reviews': 7912, 'reviewed_orders': 7932, 'average_review_score': 3.93, 'negative_reviews': 1478, 'negative_review_percentage': 18.52}, {'review_month': datetime.date(2018, 1, 1), 'total_review_records': 6179, 'unique_reviews': 6145, 'reviewed_orders': 6158, 'average_review_score': 4.06, 'negative_reviews': 926, 'negative_review_percentage': 14.99}, {'review_month': datetime.date(2018, 2, 1), 'total_review_records': 6101, 'unique_reviews': 6035, 'reviewed_orders': 6067, 'average_review_score': 4.01, 'negative_reviews': 981, 'negative_review_percentage': 16.08}, {'review_month': datetime.date(2018, 3, 1), 'total_review_records': 7803, 'unique_reviews': 7675, 'reviewed_orders': 7717, 'average_review_score': 3.73, 'negative_reviews': 1832, 'negative_review_percentage': 23.48}, {'review_month': datetime.date(2018, 4, 1), 'total_review_records': 7287, 'unique_reviews': 7267, 'reviewed_orders': 7276, 'average_review_score': 3.92, 'negative_reviews': 1392, 'negative_review_percentage': 19.1}, {'review_month': datetime.date(2018, 5, 1), 'total_review_records': 7458, 'unique_reviews': 7442, 'reviewed_orders': 7448, 'average_review_score': 4.19, 'negative_reviews': 903, 'negative_review_percentage': 12.11}, {'review_month': datetime.date(2018, 6, 1), 'total_review_records': 6715, 'unique_reviews': 6702, 'reviewed_orders': 6710, 'average_review_score': 4.2, 'negative_reviews': 823, 'negative_review_percentage': 12.26}, {'review_month': datetime.date(2018, 7, 1), 'total_review_records': 5634, 'unique_reviews': 5604, 'reviewed_orders': 5618, 'average_review_score': 4.29, 'negative_reviews': 583, 'negative_review_percentage': 10.35}, {'review_month': datetime.date(2018, 8, 1), 'total_review_records': 8987, 'unique_reviews': 8942, 'reviewed_orders': 8983, 'average_review_score': 4.21, 'negative_reviews': 1092, 'negative_review_percentage': 12.15}]"
+        },
+        {
+            "agent": "business_analyst",
+            "tool_name": "get_seller_overview_tool",
+            "tool_call_id": "call_1424986596001364796",
+            "result": "[{\"total_sellers\": 3095, \"total_items_sold\": 112650.0, \"delivered_items\": 110197.0, \"seller_order_associations\": 100010.0, \"delivered_seller_order_associations\": 97819.0, \"total_product_value\": 13591643.7, \"delivered_gmv\": 13221498.11, \"avg_seller_freight_value\": 23.38, \"seller_customer_relationships\": 100010.0, \"eligible_seller_order_associations\": 97811.0, \"late_seller_order_associations\": 6547.0, \"weighted_avg_delivered_item_price\": 119.98, \"avg_seller_avg_selling_price\": 176.33}]"
+        },
+        {
+            "agent": "business_analyst",
+            "tool_name": "get_top_sellers_tool",
+            "tool_call_id": "call_15302480347026138952",
+            "result": "[{\"seller_id\": \"6560211a19b47992c3666cc44a7e94c0\", \"total_items_sold\": 2033, \"total_orders\": 1854, \"delivered_items\": 1996, \"delivered_orders\": 1819, \"total_product_value\": 123304.83, \"delivered_gmv\": 120702.83, \"avg_selling_price\": 60.65, \"avg_freight_value\": 13.75, \"unique_customers\": 1854, \"eligible_delivered_orders\": 1819, \"late_orders\": 96}, {\"seller_id\": \"4a3ca9315b744ce9f8e9374361493884\", \"total_items_sold\": 1987, \"total_orders\": 1806, \"delivered_items\": 1949, \"delivered_orders\": 1772, \"total_product_value\": 200472.92, \"delivered_gmv\": 196882.12, \"avg_selling_price\": 100.89, \"avg_freight_value\": 17.65, \"unique_customers\": 1806, \"eligible_delivered_orders\": 1772, \"late_orders\": 172}, {\"seller_id\": \"cc419e0650a3c5ba77189a1882b7556a\", \"total_items_sold\": 1775, \"total_orders\": 1706, \"delivered_items\": 1719, \"delivered_orders\": 1651, \"total_product_value\": 104288.42, \"delivered_gmv\": 101090.96, \"avg_selling_price\": 58.75, \"avg_freight_value\": 14.46, \"unique_customers\": 1706, \"eligible_delivered_orders\": 1651, \"late_orders\": 87}, {\"seller_id\": \"1f50f920176fa81dab994f9023523100\", \"total_items_sold\": 1931, \"total_orders\": 1404, \"delivered_items\": 1926, \"delivered_orders\": 1399, \"total_product_value\": 106939.21, \"delivered_gmv\": 106655.71, \"avg_selling_price\": 55.38, \"avg_freight_value\": 18.21, \"unique_customers\": 1404, \"eligible_delivered_orders\": 1399, \"late_orders\": 124}, {\"seller_id\": \"da8622b14eb17ae2831f4ac5b9dab84a\", \"total_items_sold\": 1551, \"total_orders\": 1314, \"delivered_items\": 1548, \"delivered_orders\": 1311, \"total_product_value\": 160236.57, \"delivered_gmv\": 159816.87, \"avg_selling_price\": 103.31, \"avg_freight_value\": 16.09, \"unique_customers\": 1314, \"eligible_delivered_orders\": 1311, \"late_orders\": 87}, {\"seller_id\": \"955fee9216a65b617aa5c0531780ce60\", \"total_items_sold\": 1499, \"total_orders\": 1287, \"delivered_items\": 1472, \"delivered_orders\": 1261, \"total_product_value\": 135171.7, \"delivered_gmv\": 131836.71, \"avg_selling_price\": 90.17, \"avg_freight_value\": 16.97, \"unique_customers\": 1287, \"eligible_delivered_orders\": 1261, \"late_orders\": 77}, {\"seller_id\": \"7a67c85e85bb2ce8582c35f2203ad736\", \"total_items_sold\": 1171, \"total_orders\": 1160, \"delivered_items\": 1155, \"delivered_orders\": 1145, \"total_product_value\": 141745.53, \"delivered_gmv\": 139658.69, \"avg_selling_price\": 121.05, \"avg_freight_value\": 17.85, \"unique_customers\": 1160, \"eligible_delivered_orders\": 1145, \"late_orders\": 60}, {\"seller_id\": \"ea8482cd71df3c1969d7b9473ff13abc\", \"total_items_sold\": 1203, \"total_orders\": 1146, \"delivered_items\": 1188, \"delivered_orders\": 1132, \"total_product_value\": 37177.52, \"delivered_gmv\": 36696.76, \"avg_selling_price\": 30.9, \"avg_freight_value\": 14.58, \"unique_customers\": 1146, \"eligible_delivered_orders\": 1132, \"late_orders\": 96}, {\"seller_id\": \"4869f7a5dfa277a7dca6462dcf3b52b2\", \"total_items_sold\": 1156, \"total_orders\": 1132, \"delivered_items\": 1148, \"delivered_orders\": 1124, \"total_product_value\": 229472.63, \"delivered_gmv\": 226987.93, \"avg_selling_price\": 198.51, \"avg_freight_value\": 17.45, \"unique_customers\": 1132, \"eligible_delivered_orders\": 1124, \"late_orders\": 118}, {\"seller_id\": \"3d871de0142ce09b7081e2b9d1733cb1\", \"total_items_sold\": 1147, \"total_orders\": 1080, \"delivered_items\": 1131, \"delivered_orders\": 1064, \"total_product_value\": 94914.2, \"delivered_gmv\": 93407.4, \"avg_selling_price\": 82.75, \"avg_freight_value\": 19.56, \"unique_customers\": 1080, \"eligible_delivered_orders\": 1064, \"late_orders\": 58}]"
+        },
+        {
+            "agent": "statistical_analyst",
+            "tool_name": "inspect_statistical_dataset",
+            "tool_call_id": "call_2801530106674833299",
+            "result": {
+                "success": true,
+                "dataset": "order_performance",
+                "grain": "One row per order",
+                "numeric_columns": [
+                    "total_items",
+                    "unique_products",
+                    "unique_sellers",
+                    "unique_categories",
+                    "product_value",
+                    "freight_value",
+                    "total_item_value",
+                    "total_payment_value",
+                    "payment_records",
+                    "zero_value_payments",
+                    "total_reviews",
+                    "average_review_score",
+                    "delivery_days"
+                ],
+                "categorical_columns": [
+                    "order_status",
+                    "customer_city",
+                    "customer_state",
+                    "product_categories",
+                    "payment_methods"
+                ],
+                "boolean_columns": [
+                    "is_late_delivery"
+                ],
+                "date_columns": [
+                    "order_purchase_timestamp",
+                    "order_approved_at",
+                    "order_delivered_carrier_date",
+                    "order_delivered_customer_date",
+                    "order_estimated_delivery_date"
+                ],
+                "identifier_columns": [
+                    "order_id",
+                    "customer_id",
+                    "customer_unique_id"
+                ],
+                "caveats": [
+                    "One row represents one order.",
+                    "Missing delivery dates must be handled before delivery analyses.",
+                    "Product categories and payment methods can contain multiple values."
+                ]
+            }
+        },
+        {
+            "agent": "statistical_analyst",
+            "tool_name": "inspect_statistical_dataset",
+            "tool_call_id": "call_2801530106674831842",
+            "result": {
+                "success": true,
+                "dataset": "review_delivery",
+                "grain": "One row per review record",
+                "numeric_columns": [
+                    "review_score",
+                    "delivery_days"
+                ],
+                "categorical_columns": [
+                    "order_status"
+                ],
+                "boolean_columns": [
+                    "is_late_delivery"
+                ],
+                "date_columns": [
+                    "review_creation_date",
+                    "review_answer_timestamp",
+                    "order_purchase_timestamp",
+                    "order_delivered_customer_date",
+                    "order_estimated_delivery_date"
+                ],
+                "identifier_columns": [
+                    "review_id",
+                    "order_id",
+                    "customer_unique_id"
+                ],
+                "caveats": [
+                    "Review IDs are not unique; investigate duplicate records.",
+                    "Multiple review records may relate to the same order.",
+                    "Review scores are ordinal ratings."
+                ]
+            }
+        },
+        {
+            "agent": "statistical_analyst",
+            "tool_name": "run_group_comparison",
+            "tool_call_id": "call_14624866694637038752",
+            "result": {
+                "success": true,
+                "dataset": "order_performance",
+                "grain": "One row per order",
+                "row_count": 99441,
+                "analysis": {
+                    "success": true,
+                    "analysis_type": "independent_groups",
+                    "input_rows": 99441,
+                    "input_columns": [
+                        "order_id",
+                        "order_status",
+                        "order_purchase_timestamp",
+                        "order_approved_at",
+                        "order_delivered_carrier_date",
+                        "order_delivered_customer_date",
+                        "order_estimated_delivery_date",
+                        "customer_id",
+                        "customer_unique_id",
+                        "customer_city",
+                        "customer_state",
+                        "total_items",
+                        "unique_products",
+                        "unique_sellers",
+                        "unique_categories",
+                        "product_categories",
+                        "product_value",
+                        "freight_value",
+                        "total_item_value",
+                        "total_payment_value",
+                        "payment_records",
+                        "zero_value_payments",
+                        "payment_methods",
+                        "total_reviews",
+                        "average_review_score",
+                        "delivery_days",
+                        "is_late_delivery"
+                    ],
+                    "result": {
+                        "test": "mannwhitney",
+                        "alternative": "two-sided",
+                        "group1": "True",
+                        "group2": "False",
+                        "n_group1": 6535,
+                        "n_group2": 89941,
+                        "group1_mean": 33.94971843917368,
+                        "group2_mean": 11.004447693487954,
+                        "group1_median": 31.25,
+                        "group2_median": 9.81,
+                        "test_statistic": 556697848.5,
+                        "p_value": 0.0,
+                        "alpha": 0.05,
+                        "reject_null": true,
+                        "effect_size": 0.8942889884108078,
+                        "effect_size_name": "Cliff's delta"
+                    }
+                },
+                "data_caveats": [
+                    "One row represents one order.",
+                    "Missing delivery dates must be handled before delivery analyses.",
+                    "Product categories and payment methods can contain multiple values."
+                ]
+            }
+        },
+        {
+            "agent": "statistical_analyst",
+            "tool_name": "run_group_comparison",
+            "tool_call_id": "call_14624866694637038227",
+            "result": {
+                "success": true,
+                "dataset": "order_performance",
+                "grain": "One row per order",
+                "row_count": 99441,
+                "analysis": {
+                    "success": true,
+                    "analysis_type": "independent_groups",
+                    "input_rows": 99441,
+                    "input_columns": [
+                        "order_id",
+                        "order_status",
+                        "order_purchase_timestamp",
+                        "order_approved_at",
+                        "order_delivered_carrier_date",
+                        "order_delivered_customer_date",
+                        "order_estimated_delivery_date",
+                        "customer_id",
+                        "customer_unique_id",
+                        "customer_city",
+                        "customer_state",
+                        "total_items",
+                        "unique_products",
+                        "unique_sellers",
+                        "unique_categories",
+                        "product_categories",
+                        "product_value",
+                        "freight_value",
+                        "total_item_value",
+                        "total_payment_value",
+                        "payment_records",
+                        "zero_value_payments",
+                        "payment_methods",
+                        "total_reviews",
+                        "average_review_score",
+                        "delivery_days",
+                        "is_late_delivery"
+                    ],
+                    "result": {
+                        "test": "mannwhitney",
+                        "alternative": "two-sided",
+                        "group1": "True",
+                        "group2": "False",
+                        "n_group1": 6382,
+                        "n_group2": 89448,
+                        "group1_mean": 2.2719366969602004,
+                        "group2_mean": 4.290449944846913,
+                        "group1_median": 1.0,
+                        "group2_median": 5.0,
+                        "test_statistic": 103340050.5,
+                        "p_value": 0.0,
+                        "alpha": 0.05,
+                        "reject_null": true,
+                        "effect_size": -0.6379477666720452,
+                        "effect_size_name": "Cliff's delta"
+                    }
+                },
+                "data_caveats": [
+                    "One row represents one order.",
+                    "Missing delivery dates must be handled before delivery analyses.",
+                    "Product categories and payment methods can contain multiple values."
+                ]
+            }
+        },
+        {
+            "agent": "statistical_analyst",
+            "tool_name": "run_correlation_analysis",
+            "tool_call_id": "call_684545552729559959",
+            "result": {
+                "success": true,
+                "dataset": "order_performance",
+                "grain": "One row per order",
+                "row_count": 99441,
+                "analysis": {
+                    "success": true,
+                    "analysis_type": "correlation",
+                    "input_rows": 99441,
+                    "input_columns": [
+                        "order_id",
+                        "order_status",
+                        "order_purchase_timestamp",
+                        "order_approved_at",
+                        "order_delivered_carrier_date",
+                        "order_delivered_customer_date",
+                        "order_estimated_delivery_date",
+                        "customer_id",
+                        "customer_unique_id",
+                        "customer_city",
+                        "customer_state",
+                        "total_items",
+                        "unique_products",
+                        "unique_sellers",
+                        "unique_categories",
+                        "product_categories",
+                        "product_value",
+                        "freight_value",
+                        "total_item_value",
+                        "total_payment_value",
+                        "payment_records",
+                        "zero_value_payments",
+                        "payment_methods",
+                        "total_reviews",
+                        "average_review_score",
+                        "delivery_days",
+                        "is_late_delivery"
+                    ],
+                    "result": {
+                        "variable_1": "delivery_days",
+                        "variable_2": "average_review_score",
+                        "method": "spearman",
+                        "sample_size": 95830,
+                        "correlation": -0.23484687037601223,
+                        "p_value": 0.0,
+                        "alpha": 0.05,
+                        "statistically_significant": true
+                    }
+                },
+                "data_caveats": [
+                    "One row represents one order.",
+                    "Missing delivery dates must be handled before delivery analyses.",
+                    "Product categories and payment methods can contain multiple values."
+                ]
+            }
+        }
+    ],
+    "agent_outputs": [
+        {
+            "agent": "business_analyst",
+            "objective": "Identify patterns and business operational indicators associated with delivery delays and poor fulfillment times across orders, sellers, and customer reviews.",
+            "tool_categories": [
+                "marketplace",
+                "sellers",
+                "reviews"
+            ],
+            "datasets": [
+                "order_performance",
+                "seller_performance",
+                "review_delivery"
+            ],
+            "tools_used": [
+                "get_marketplace_overview",
+                "get_monthly_marketplace_performance",
+                "get_review_delivery_relationship_tool",
+                "get_seller_delivery_performance_tool",
+                "get_seller_performance_summary_tool",
+                "get_review_monthly_trend_tool",
+                "get_seller_overview_tool",
+                "get_top_sellers_tool"
+            ],
+            "findings": [
+                {
+                    "type": "text",
+                    "text": "### Business Question\nWhat factors are associated with poor delivery performance across orders, sellers, and customer reviews?\n\n---\n\n### Analytical Work Performed\n1. **Marketplace Fulfillment Baseline**: Analyzed overall order delivery metrics, total delivered volume, average delivery time, and the baseline late delivery rate using `get_marketplace_overview`.\n2. **Temporal & Seasonal Patterns**: Evaluated monthly marketplace delivery performance (`get_monthly_marketplace_performance`) to identify seasonal demand spikes, variations in average delivery duration, and monthly late delivery surges.\n3. **Seller-Level Delivery Patterns**: Investigated seller fulfillment dynamics, including total sellers, seller-order associations, and delivery performance across both low-volume and top-volume sellers (`get_seller_overview_tool`, `get_seller_performance_summary_tool`, `get_seller_delivery_performance_tool`, `get_top_sellers_tool`).\n4. **Customer Impact & Feedback Relationship**: Analyzed the relationship between delivery punctuality and customer review scores/sentiment, as well as monthly customer sentiment trends (`get_review_delivery_relationship_tool`, `get_review_monthly_trend_tool`).\n\n---\n\n### Key Findings\n1. **Volume Surges and Temporal Clustering (Seasonality/Operational Bottlenecks)**:\n   - Poor delivery performance strongly concentrates in specific calendar periods. The marketplace baseline late delivery rate is **6.77%**, with an overall average delivery duration of **12.56 days**.\n   - During seasonal demand spikes and specific operational windows, delivery times and failure rates escalate substantially:\n     - **November 2017 (Holiday/Black Friday surge)**: Orders spiked to 7,544; late delivery rate climbed to **12.40%** (904 late orders) with average delivery days rising to **15.16 days**.\n     - **February – March 2018**: Late delivery rates surged to **14.13%** in Feb (avg delivery days: 16.95) and peaked at **18.96%** in Mar (1,328 late orders, avg delivery days: 16.30).\n     - Conversely, in operational recovery periods (e.g., June–July 2018), delivery speed improved to **8.96–9.24 days**, and the late delivery rate fell to **1.16%–3.38%**.\n\n2. **Severe Deterioration in Customer Satisfaction**:\n   - Deliveries that miss their estimated delivery window are strongly associated with negative customer feedback.\n   - On-time delivered orders maintain an average review score of **4.29** with a **9.28%** negative review rate.\n   - Late delivered orders experience an average review score of **2.27** (a drop of 2.02 points) and a **62.41%** negative review rate (nearly a 7-fold increase).\n   - Monthly review sentiment mirrors delivery bottlenecks: the marketplace negative review rate peaked at **23.48%** (avg score: 3.73) in March 2018 and **18.52%** in December 2017, aligning directly with peak delay months.\n\n3. **Seller-Level Fulfillment Dynamics**:\n   - Among 3,095 total sellers and 97,811 eligible seller-order associations, the overall seller late association rate is **6.69%** (6,547 late associations).\n   - Extreme late rates (100%) appear predominantly among very low-volume sellers (1–2 orders), reflecting high volatility in small sample sizes.\n   - High-volume sellers show variability in fulfillment reliability, with late delivery rates ranging from **5.24%** (e.g., seller `7a67c85e...`) to **10.50%** (e.g., top GMV seller `4869f7a5...`), indicating that scale alone does not shield sellers from delivery delays.\n\n---\n\n### Supporting Metrics\n| Dimension / Metric | On-Time Delivery / Normal Baseline | Late Delivery / Peak Delay Periods | Source Tool |\n| :--- | :--- | :--- | :--- |\n| **Marketplace Late Delivery Rate** | 6.77% (overall benchmark) | 12.40% (Nov 2017), 18.96% (Mar 2018) | `get_marketplace_overview`, `get_monthly_marketplace_performance` |\n| **Average Delivery Duration** | 12.56 days (overall benchmark) | 15.16 days (Nov 2017), 16.95 days (Feb 2018) | `get_monthly_marketplace_performance` |\n| **Average Customer Review Score** | 4.29 (On-time group) | 2.27 (Late group) | `get_review_delivery_relationship_tool` |\n| **Negative Review Percentage** | 9.28% (On-time group) | 62.41% (Late group) | `get_review_delivery_relationship_tool` |\n| **Negative Reviews in Delay Peaks** | ~11.6%–12.4% (Aug–Oct 2017) | 18.52% (Dec 2017), 23.48% (Mar 2018) | `get_review_monthly_trend_tool` |\n| **Top Seller Late Rates (Sample)** | 5.24% (best in top-10 volume) | 10.50% (worst in top-10 volume) | `get_top_sellers_tool` |\n\n---\n\n### Potential Explanations\n1. **Carrier/Logistics Capacity Constraints During Volume Spikes**: Delivery delays surge dramatically during high-volume periods (Q4 holiday surge, March 2018), pointing toward logistics partner bottlenecks, regional freight congestion, or fulfillment capacity exhaustion.\n2. **Seller Dispatch and Operational Practices**: Top sellers exhibit noticeable differences in delay rates (ranging from ~5.2% to ~10.5%), suggesting that inventory readiness, warehouse handling times, and carrier selection vary across merchants.\n3. **Customer Expectation Gap**: Because estimated delivery dates set customer expectations, any breach in the delivery schedule shifts sentiment decisively from positive (4.29) to dissatisfied (2.27).\n\n---\n\n### Data Limitations\n- **Observational Nature**: The associations observed between delivery delay, seller volume, seasonality, and customer ratings reflect operational correlations and do not definitively establish single-factor causality.\n- **Logistics & Carrier Breakdown Missing**: The analytical tables do not detail carrier identity, shipping distance/geography (origin vs. destination state), transit vs. dispatch time breakdowns, or weather disruptions.\n- **Small-Sample Volatility**: Individual seller delivery rates are highly volatile for sellers with low order counts (e.g., 1–2 orders), precluding firm performance conclusions for long-tail sellers.\n- **Late Association Grain**: A late order linked to a seller indicates an order delay, but does not isolate whether the delay was caused by seller dispatch latency or third-party postal/freight carrier delays.\n\n---\n\n### Further Statistical Investigation Required\n- **Multivariate Logistic Regression**: Model the probability of an order being delivered late using order volume, product freight value, item count, seasonality/month, and seller historical dispatch speed.\n- **Hypothesis Testing on Review Impact**: Conduct two-sample t-tests or Mann-Whitney U tests to confirm the statistical significance of review score degradation between on-time and late cohorts.\n- **Lead Time Decomposition**: Analyze the distribution of seller dispatch time (order purchase to carrier handoff) versus carrier transit time (handoff to delivery) to pinpoint the exact operational phase causing late arrivals.",
+                    "extras": {
+                        "signature": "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"
+                    }
+                }
+            ],
+            "tool_call_count": 8
+        },
+        {
+            "agent": "statistical_analyst",
+            "objective": "Perform statistical tests and correlation analysis comparing delayed versus on-time orders against operational metrics like transit duration, seller handling time, and review scores.",
+            "datasets": [
+                "order_performance",
+                "review_delivery"
+            ],
+            "tools_used": [
+                "run_correlation_analysis",
+                "run_group_comparison",
+                "inspect_statistical_dataset"
+            ],
+            "tool_call_count": 5,
+            "findings": "# Statistical Investigation Report: Operational Factors and Delivery Performance\n\n---\n\n## 1. Research Question & Investigation Objective\n**Research Question**: What operational factors are associated with poor delivery performance, and how do delivery delays correlate with overall fulfillment duration and customer satisfaction?\n\n**Statistical Investigation Objective**:\n- Test differences in operational transit and fulfillment durations between delayed orders (`is_late_delivery = True`) and on-time orders (`is_late_delivery = False`).\n- Statistically evaluate the impact of late delivery on customer review scores.\n- Measure the monotonic correlation between total delivery duration (`delivery_days`) and customer satisfaction (`average_review_score`).\n- Clarify data limitations, specifically distinguishing available numeric metrics from raw date timestamps.\n\n---\n\n## 2. Approved Datasets & Operational Variable Audit\n\n### Dataset Metadata & Grain\n1. **`order_performance`**:\n   - **Grain**: One row per order ($N = 99,441$ records).\n   - **Status & Caveats**: Contains overall order lifecycle dates, aggregate order values, item counts, review ratings, and delivery metrics. One row represents an independent order record. Missing delivery dates are excluded from delivery duration analyses.\n   - **Target / Factor Columns Used**:\n     - `is_late_delivery` (Boolean): Grouping indicator (`True` vs. `False`).\n     - `delivery_days` (Numeric): Total duration from purchase to customer delivery.\n     - `average_review_score` (Numeric): Order-level customer review score ($1.0$ to $5.0$).\n2. **`review_delivery`**:\n   - **Grain**: One row per review record.\n   - **Status & Caveats**: Contains multiple review records per order; review scores are ordinal ratings ($1$ to $5$). Review-level grain must be kept separate from order-level grain to avoid pseudoreplication.\n\n### Status of Operational Metrics (Conducted vs. Unperformed Analyses)\n- **Total Delivery Duration (`delivery_days`)**: **Successfully Analyzed**. Registered as an operational numeric variable in `order_performance`.\n- **Customer Satisfaction (`average_review_score`)**: **Successfully Analyzed**. Evaluated both across delivery status cohorts and via rank correlation.\n- **Carrier Transit Duration & Seller Handling Time**: **Unperformed via Deterministic Statistical Tools**.\n  - *Reason*: Inspection of `order_performance` and `review_delivery` confirmed that intermediate operational durations (such as seller handling latency from purchase to carrier pickup, or carrier transit time from pickup to delivery) exist only as date/timestamp fields (`order_purchase_timestamp`, `order_approved_at`, `order_delivered_carrier_date`, `order_delivered_customer_date`), and are **not pre-engineered numeric columns** in the approved statistical datasets. Consequently, direct statistical hypothesis testing on sub-lead times cannot be executed without prior column transformation.\n\n---\n\n## 3. Statistical Methodology\n\n1. **Independent Two-Group Comparison (Mann-Whitney $U$ Test)**:\n   - **Test 1**: Comparing `delivery_days` between late deliveries (`True`) and on-time deliveries (`False`).\n   - **Test 2**: Comparing `average_review_score` between late deliveries (`True`) and on-time deliveries (`False`).\n   - **Rationale**: Delivery durations and ordinal customer review ratings exhibit marked skewness and non-normality, rendering standard independent-sample Student's/Welch's $t$-tests sensitive to distributional violations. The non-parametric Mann-Whitney $U$ test evaluates distributional shifts and rank stochastic dominance.\n   - **Effect Size**: Quantified using **Cliff's delta** ($\\delta$), where $|\\delta| < 0.147$ is negligible, $0.147 \\le |\\delta| < 0.33$ is small, $0.33 \\le |\\delta| < 0.474$ is medium, and $|\\delta| \\ge 0.474$ is large.\n   - **Alternative Hypothesis**: Two-sided ($\\alpha = 0.05$).\n\n2. **Monotonic Association (Spearman Rank Correlation)**:\n   - **Test**: Bivariate rank correlation between `delivery_days` and `average_review_score`.\n   - **Rationale**: Customer review ratings are discrete/ordinal ($1$ to $5$) and delivery days are skewed, violating bivariate normality required by Pearson's $r$. Spearman's $\\rho$ quantifies monotonic associations without assuming linearity.\n   - **Significance Level**: $\\alpha = 0.05$.\n\n---\n\n## 4. Empirical Statistical Results\n\n### Table 1: Independent Group Comparisons (`is_late_delivery`: Late vs. On-Time)\n| Outcome Variable | Group 1: Late (`True`) | Group 2: On-Time (`False`) | Test Statistic ($U$) | $p$-value | Effect Size (Cliff's $\\delta$) | Null Hypothesis ($H_0$) |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| **Delivery Duration (`delivery_days`)** | $n_1 = 6,535$<br>Mean: $33.95$ days<br>Median: $31.25$ days | $n_2 = 89,941$<br>Mean: $11.00$ days<br>Median: $9.81$ days | $556,697,848.5$ | $< 0.001^*$ | $+0.8943$ (Very Large) | **Rejected** |\n| **Review Score (`average_review_score`)** | $n_1 = 6,382$<br>Mean: $2.27$<br>Median: $1.00$ | $n_2 = 89,448$<br>Mean: $4.29$<br>Median: $5.00$ | $103,340,050.5$ | $< 0.001^*$ | $-0.6379$ (Large) | **Rejected** |\n\n*\\*Note: Exact tool output reported $p = 0.0$ due to floating-point numerical underflow; correctly reported as $p < 0.001$.*\n\n### Table 2: Non-Parametric Correlation Analysis\n| Variable 1 | Variable 2 | Method | Sample Size ($N$) | Spearman's $\\rho$ | $p$-value | Statistical Significance |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| `delivery_days` | `average_review_score` | Spearman Rank | $95,830$ | $-0.2348$ | $< 0.001^*$ | Significant ($\\rho = -0.235$) |\n\n*\\*Note: Floating-point underflow reported as $p < 0.001$.*\n\n---\n\n## 5. Statistical Diagnostics & Analytical Limitations\n\n1. **Observational Data & Non-Causality**:\n   - The verified relationships are observational associations. While late deliveries stochastically dominate on-time deliveries in lead time and correlate with low review scores, this does not establish that delay alone caused poor reviews (e.g., product defects or seller responsiveness could co-occur).\n2. **Missing Granular Operational Lead Times**:\n   - The dataset provides end-to-end `delivery_days`, but does not supply seller handling time or courier transit time as numeric metrics. Consequently, statistical decomposition of whether fulfillment delays stem from warehouse dispatch bottlenecks versus carrier transit transit times could not be performed.\n3. **Severe Class Imbalance**:\n   - The delayed group comprises $6.77\\%$ of orders ($n_1 = 6,535$ vs. $n_2 = 89,941$). While non-parametric rank tests accommodate unequal group sizes effectively, variance homoscedasticity is violated, justifying the use of Cliff's delta over pooled standard deviations.\n4. **Separation of Grains**:\n   - Results in this analysis are strictly at the **order level** (`order_performance`), avoiding the duplicate-row bias present in review-level tables where single orders have multiple review entries.\n\n---\n\n## 6. Interpretation & Evidence-Supported Conclusions\n\n1. **Delivery Duration Inflation in Late Orders**:\n   - Delayed orders experience an average total delivery duration of **$33.95$ days** (median: $31.25$ days), compared to **$11.00$ days** (median: $9.81$ days) for on-time orders.\n   - The Mann-Whitney test confirms this difference is statistically significant ($U = 556,697,848.5, p < 0.001$), with a **Cliff's delta of $+0.8943$**. This represents a near-total distributional separation, demonstrating that delivery failures represent acute multi-week fulfillment breakdowns rather than minor 1-day slippages.\n2. **Customer Satisfaction Degradation**:\n   - Customers receiving delayed orders award an average review score of **$2.27$** (median: $1.00$), whereas on-time orders maintain an average score of **$4.29$** (median: $5.00$).\n   - This difference is highly significant ($U = 103,340,050.5, p < 0.001$) with a large negative effect size (**Cliff's delta $= -0.6379$**). Over half of late-order customers award the lowest possible score ($1.00$).\n3. **Threshold Effect vs. Linear Duration Penalty**:\n   - Across the entire marketplace, the monotonic rank correlation between `delivery_days` and `average_review_score` is moderate ($\\rho = -0.2348, p < 0.001$).\n   - Comparing the moderate continuous correlation ($\\rho = -0.235$) against the massive categorical drop observed across late vs. on-time cohorts ($\\delta = -0.638$) indicates a strong **expectation threshold effect**: absolute transit duration has a modest negative impact as long as delivery occurs within the promised estimated window, but breaching the estimated delivery date triggers immediate, severe customer dissatisfaction."
+        },
+        {
+            "agent": "report_generator",
+            "output": {
+                "report_title": "Marketplace Delivery Performance and Associated Customer Outcomes",
+                "executive_summary": "This investigation analyzes marketplace delivery performance across 96,470 eligible delivered orders to identify operational factors associated with late deliveries and their customer outcome relationships. The overall marketplace baseline late delivery rate is 6.77%, with an average delivery duration of 12.56 days. Late delivery rates fluctuated significantly over time, reaching elevated levels during high-volume periods such as November 2017 (12.40%) and March 2018 (18.96%). Statistical evaluation demonstrates that orders arriving late experienced substantially longer durations (median 31.25 days vs. 9.81 days for on-time orders) and are associated with markedly lower customer review scores (median 1.00 vs. 5.00). Furthermore, variations in delay rates are observed across individual sellers, ranging from 5.24% to 10.50% among top-volume merchants. While delivery duration and delay status show statistically significant negative associations with review scores, sub-lead fulfillment times (such as seller handling versus carrier transit) were unavailable for statistical decomposition, preventing causal attribution to specific logistics phases.",
+                "key_findings": [
+                    {
+                        "title": "Baseline Delivery Timelines and Delay Prevalence",
+                        "finding": "Across 96,470 eligible delivered orders, the baseline late delivery rate was 6.77% (representing 6,534 late orders), with an overall average delivery duration of 12.56 days.",
+                        "evidence_references": [
+                            "call_11056074116978273747"
+                        ]
+                    },
+                    {
+                        "title": "Seasonal Concentration of Delivery Delays",
+                        "finding": "Monthly marketplace performance shows that late delivery rates peaked during seasonal volume surges in November 2017 (12.40% across 7,288 eligible orders, with 904 late orders) and March 2018 (18.96% across 7,003 eligible orders, with 1,328 late orders), with monthly average delivery durations extending to 15.16 days and 16.30 days respectively.",
+                        "evidence_references": [
+                            "call_11056074116978273404"
+                        ]
+                    },
+                    {
+                        "title": "Distributional Shift in Delivery Duration for Late Orders",
+                        "finding": "Late deliveries exhibited substantially higher fulfillment durations (mean 33.95 days, median 31.25 days across 6,535 orders) compared to on-time deliveries (mean 11.00 days, median 9.81 days across 89,941 orders), reflecting a very large distributional difference.",
+                        "evidence_references": [
+                            "call_14624866694637038752"
+                        ]
+                    },
+                    {
+                        "title": "Customer Review Score Disparity Between Delivery Outcomes",
+                        "finding": "Orders delivered late received markedly lower customer review scores (mean 2.27, median 1.00 across 6,382 orders) compared to on-time orders (mean 4.29, median 5.00 across 89,448 orders). At the review-record level, 62.41% of late-delivery review records (4,000 of 6,409) were negative, compared to 9.28% of on-time review records (8,346 of 89,944). In absolute volume, on-time deliveries accounted for the majority of all recorded negative reviews.",
+                        "evidence_references": [
+                            "call_14624866694637038227",
+                            "call_11056074116978273061"
+                        ]
+                    },
+                    {
+                        "title": "Delivery Duration Monotonic Association with Review Ratings",
+                        "finding": "A statistically significant negative monotonic association was observed between total delivery days and average review scores across 95,830 order observations.",
+                        "evidence_references": [
+                            "call_684545552729559959"
+                        ]
+                    },
+                    {
+                        "title": "Seller-Level Delivery Performance Variation",
+                        "finding": "Across 3,095 sellers representing 97,811 eligible seller-order associations, the overall late delivery rate was 6.69% (6,547 late associations). Late delivery rates varied among top-volume merchants, ranging from 5.24% (60 late out of 1,145 eligible orders for seller 7a67c85e) to 10.50% (118 late out of 1,124 eligible orders for seller 4869f7a5).",
+                        "evidence_references": [
+                            "call_11056074116978272375",
+                            "call_15302480347026138952"
+                        ]
+                    }
+                ],
+                "statistical_evidence": [
+                    {
+                        "analysis": "Two-sided Mann-Whitney U test comparing delivery duration (in days) between late deliveries (group 1, True) and on-time deliveries (group 2, False) at the order level.",
+                        "result": "Mann-Whitney U = 556,697,848.5, p < 0.001, Cliff's delta = +0.8943. Group 1 (Late, n = 6,535): mean = 33.95 days, median = 31.25 days. Group 2 (On-time, n = 89,941): mean = 11.00 days, median = 9.81 days.",
+                        "interpretation": "The difference between the duration distributions of late and on-time deliveries is statistically significant. The positive Cliff's delta of 0.8943 indicates very strong pairwise stochastic dominance, reflecting that delivery durations for late orders are consistently higher across the distribution.",
+                        "evidence_references": [
+                            "call_14624866694637038752"
+                        ]
+                    },
+                    {
+                        "analysis": "Two-sided Mann-Whitney U test comparing average review scores between late deliveries (group 1, True) and on-time deliveries (group 2, False) at the order level.",
+                        "result": "Mann-Whitney U = 103,340,050.5, p < 0.001, Cliff's delta = -0.6379. Group 1 (Late, n = 6,382): mean = 2.27, median = 1.00. Group 2 (On-time, n = 89,448): mean = 4.29, median = 5.00.",
+                        "interpretation": "The difference in review score distributions between late and on-time deliveries is statistically significant. The negative Cliff's delta of -0.6379 indicates substantial pairwise stochastic dominance, with late orders more frequently receiving lower scores. This observational test demonstrates an association between delay status and lower ratings, but does not isolate delivery latency as the sole causal driver.",
+                        "evidence_references": [
+                            "call_14624866694637038227"
+                        ]
+                    },
+                    {
+                        "analysis": "Spearman rank correlation between total delivery duration (delivery_days) and average review score at the order level.",
+                        "result": "Spearman rho = -0.2348, sample size N = 95,830, p < 0.001.",
+                        "interpretation": "A statistically significant moderate negative monotonic relationship exists between fulfillment elapsed days and review scores. As delivery durations increase, customer review scores monotonically decrease, though duration alone accounts for only part of the variation in customer ratings.",
+                        "evidence_references": [
+                            "call_684545552729559959"
+                        ]
+                    }
+                ],
+                "business_implications": [
+                    "Observed surges in late delivery rates in November 2017 (12.40%) and March 2018 (18.96%) coincide with high marketplace order volumes, suggesting potential fulfillment throughput constraints during demand peaks that warrant operational capacity planning.",
+                    "Late deliveries are associated with a substantial within-group negative review rate (62.41% at the review-record level, compared to 9.28% for on-time deliveries), indicating that delayed fulfillment is strongly linked to adverse customer sentiment.",
+                    "Although late deliveries have a higher proportion of negative reviews, on-time deliveries account for the absolute majority of negative review records (8,346 reviews vs. 4,000 for late deliveries), demonstrating that factors beyond delivery timeliness (such as product quality or description accuracy) also co-occur with customer dissatisfaction.",
+                    "Performance differences among high-volume sellers (delay rates ranging from 5.24% to 10.50%) indicate that merchant-specific operational procedures or localized logistics arrangements may correlate with fulfillment reliability.",
+                    "The operational cause of extended transit cannot be definitively attributed to seller dispatch delay versus carrier transport because fulfillment sub-lead times were not isolated in the dataset."
+                ],
+                "recommendations": [
+                    {
+                        "priority": "high",
+                        "recommendation": "Conduct an operational investigation to calculate and analyze fulfillment sub-lead times, separating seller dispatch handling time from carrier transit time.",
+                        "rationale": "The current dataset provides overall delivery duration but lacks decomposed numeric metrics for dispatch latency (order approval to carrier handover) and transit latency (handover to final delivery), preventing attribution to seller or carrier operational bottlenecks.",
+                        "evidence_references": [
+                            "call_14624866694637038752",
+                            "call_11056074116978273747"
+                        ],
+                        "expected_outcome": "Potential identification of whether delays are more heavily concentrated in warehouse handling or carrier transport, enabling targeted logistics operational reviews."
+                    },
+                    {
+                        "priority": "medium",
+                        "recommendation": "Establish peak-season operational planning and dynamic delivery date estimation models, particularly prior to seasonal volume spikes observed in late Q4 and late Q1.",
+                        "rationale": "Late delivery rates increased to 12.40% in November 2017 and 18.96% in March 2018, coinciding with average delivery durations reaching 15.16 and 16.30 days.",
+                        "evidence_references": [
+                            "call_11056074116978273404"
+                        ],
+                        "expected_outcome": "Potential mitigation of late-delivery spikes through more accurate customer delivery promise dates and calibrated capacity management during surge periods."
+                    },
+                    {
+                        "priority": "medium",
+                        "recommendation": "Implement qualitative review content analyses for the 8,346 negative reviews received on on-time deliveries, alongside merchant-specific fulfillment audits for high-delay sellers.",
+                        "rationale": "On-time deliveries account for the majority of total negative reviews in absolute terms, and delay rates among top sellers vary by more than two-fold (5.24% vs. 10.50%).",
+                        "evidence_references": [
+                            "call_11056074116978273061",
+                            "call_15302480347026138952"
+                        ],
+                        "expected_outcome": "Potential discovery of non-logistical drivers of negative feedback (e.g., product defects or packaging issues) and opportunities to share operational best practices across merchant cohorts."
+                    }
+                ],
+                "limitations": [
+                    "Sub-lead fulfillment times—specifically seller handling duration (purchase approval to carrier pickup) and carrier transit duration (carrier pickup to customer delivery)—were not available as numeric metrics in the analysis tables; consequently, fulfillment delay decomposition could not be tested.",
+                    "Observational design: The documented associations between late delivery status, delivery duration, and customer review scores do not establish direct causality, as unobserved confounders (such as product defect rates, seller communication, or regional logistics disruptions) may co-occur with delivery delays.",
+                    "Data grain distinction: Statistical hypothesis tests were executed strictly at the order-level grain (order_performance, N = 99,441), whereas review analyses include review-record-level data (review_delivery) where unique orders and review counts differ slightly due to multiple reviews or unclassified records.",
+                    "Unclassified delivery records: The 'Not Eligible / Unknown' delivery group (2,871 review records) has missing delivery milestones, and its operational fulfillment status cannot be classified as lost, canceled, or delayed without further verification."
+                ],
+                "conclusion": "The analysis confirms that delivery delays on the marketplace are associated with longer total fulfillment durations (median 31.25 vs. 9.81 days) and lower customer review scores (median 1.00 vs. 5.00), with delay prevalence peaking during seasonal demand surges (reaching 18.96% in March 2018). While late deliveries have a higher internal rate of negative ratings, on-time orders represent the majority of negative reviews in absolute volume. Because the dataset did not support decomposition of seller dispatch handling versus carrier transit times, further data engineering and causal investigation are recommended before implementing specific logistics interventions."
+            },
+            "invalid_references": []
+        }
+    ],
+    "completed_agents": [
+        "business_analyst",
+        "statistical_analyst",
+        "evidence_validator",
+        "report_generator"
+    ],
+    "evidence": [
+        {
+            "claim": "Marketplace baseline late delivery rate is 6.77% across 96,470 eligible delivered orders with an average delivery duration of 12.56 days.",
+            "status": "supported",
+            "evidence": [
+                {
+                    "tool_call_id": "call_11056074116978273747",
+                    "tool_name": "get_marketplace_overview",
+                    "supporting_detail": "late_delivery_rate: 6.77, eligible_delivered_orders: 96470.0, avg_delivery_days: 12.56, late_orders: 6534.0"
+                }
+            ],
+            "explanation": "All baseline marketplace metrics perfectly match the output of get_marketplace_overview.",
+            "corrected_claim": null
+        },
+        {
+            "claim": "Late delivery rates peaked during seasonal volume surges in November 2017 (12.40%) and March 2018 (18.96%), with average delivery durations reaching 15.16 days and 16.30 days respectively.",
+            "status": "supported",
+            "evidence": [
+                {
+                    "tool_call_id": "call_11056074116978273404",
+                    "tool_name": "get_monthly_marketplace_performance",
+                    "supporting_detail": "Nov 2017: late_delivery_rate: 12.4, avg_delivery_days: 15.16, late_orders: 904. Mar 2018: late_delivery_rate: 18.96, avg_delivery_days: 16.3, late_orders: 1328."
+                }
+            ],
+            "explanation": "Monthly trend metrics exactly align with the get_monthly_marketplace_performance tool output.",
+            "corrected_claim": null
+        },
+        {
+            "claim": "Late deliveries have significantly longer delivery durations (mean 33.95 days, median 31.25 days) compared to on-time deliveries (mean 11.00 days, median 9.81 days) with a very large effect size (Mann-Whitney U = 556,697,848.5, p < 0.001, Cliff's delta = +0.8943).",
+            "status": "supported",
+            "evidence": [
+                {
+                    "tool_call_id": "call_14624866694637038752",
+                    "tool_name": "run_group_comparison",
+                    "supporting_detail": "n_group1: 6535, group1_mean: 33.95, group1_median: 31.25; n_group2: 89941, group2_mean: 11.00, group2_median: 9.81; test_statistic: 556697848.5, p_value: 0.0, effect_size: 0.8943 (Cliff's delta)"
+                }
+            ],
+            "explanation": "Group comparison statistics match the Mann-Whitney test output on order_performance. The floating-point underflow p-value of 0.0 was correctly interpreted as p < 0.001.",
+            "corrected_claim": null
+        },
+        {
+            "claim": "Orders with late deliveries exhibit significantly lower customer review scores (mean 2.27, median 1.00) than on-time deliveries (mean 4.29, median 5.00) with a large negative effect size (Mann-Whitney U = 103,340,050.5, p < 0.001, Cliff's delta = -0.6379).",
+            "status": "supported",
+            "evidence": [
+                {
+                    "tool_call_id": "call_14624866694637038227",
+                    "tool_name": "run_group_comparison",
+                    "supporting_detail": "n_group1: 6382, group1_mean: 2.27, group1_median: 1.0; n_group2: 89448, group2_mean: 4.29, group2_median: 5.0; test_statistic: 103340050.5, p_value: 0.0, effect_size: -0.6379 (Cliff's delta)"
+                },
+                {
+                    "tool_call_id": "call_11056074116978273061",
+                    "tool_name": "get_review_delivery_relationship_tool",
+                    "supporting_detail": "Late Delivery average_review_score: 2.27, negative_review_percentage: 62.41%; On-time Delivery average_review_score: 4.29, negative_review_percentage: 9.28%"
+                }
+            ],
+            "explanation": "The drop in review scores and corresponding Mann-Whitney test parameters are fully verified across both review summary and order-level statistical tools.",
+            "corrected_claim": null
+        },
+        {
+            "claim": "Total delivery days and average review scores have a statistically significant moderate negative monotonic correlation (Spearman rho = -0.2348, N = 95,830, p < 0.001).",
+            "status": "supported",
+            "evidence": [
+                {
+                    "tool_call_id": "call_684545552729559959",
+                    "tool_name": "run_correlation_analysis",
+                    "supporting_detail": "sample_size: 95830, correlation: -0.23484687037601223, p_value: 0.0, statistically_significant: true"
+                }
+            ],
+            "explanation": "Spearman rank correlation test parameters and significance match the correlation tool output.",
+            "corrected_claim": null
+        },
+        {
+            "claim": "Seller-order associations show an overall late rate of 6.69% across 3,095 sellers, with top-volume sellers exhibiting delay rates between 5.24% and 10.50%.",
+            "status": "supported",
+            "evidence": [
+                {
+                    "tool_call_id": "call_11056074116978272375",
+                    "tool_name": "get_seller_performance_summary_tool",
+                    "supporting_detail": "total_sellers: 3095, eligible_seller_order_associations: 97811.0, late_seller_order_associations: 6547.0, late_delivery_rate: 6.69"
+                },
+                {
+                    "tool_call_id": "call_15302480347026138952",
+                    "tool_name": "get_top_sellers_tool",
+                    "supporting_detail": "Seller 7a67c85e: 60 late / 1145 eligible = 5.24%; Seller 4869f7a5: 118 late / 1124 eligible = 10.50%"
+                }
+            ],
+            "explanation": "Seller association aggregates and individual top seller rates match the seller overview and top sellers tools.",
+            "corrected_claim": null
+        }
+    ],
+    "validation_results": [
+        {
+            "validation_status": "passed_with_warnings",
+            "numerical_accuracy": true,
+            "evidence_traceability": true,
+            "statistical_validity": true,
+            "grain_consistency": true,
+            "business_logic_validity": true,
+            "causal_language_validity": true,
+            "validated_claims": [
+                {
+                    "claim": "Marketplace baseline late delivery rate is 6.77% across 96,470 eligible delivered orders with an average delivery duration of 12.56 days.",
+                    "status": "supported",
+                    "evidence": [
+                        {
+                            "tool_call_id": "call_11056074116978273747",
+                            "tool_name": "get_marketplace_overview",
+                            "supporting_detail": "late_delivery_rate: 6.77, eligible_delivered_orders: 96470.0, avg_delivery_days: 12.56, late_orders: 6534.0"
+                        }
+                    ],
+                    "explanation": "All baseline marketplace metrics perfectly match the output of get_marketplace_overview.",
+                    "corrected_claim": null
+                },
+                {
+                    "claim": "Late delivery rates peaked during seasonal volume surges in November 2017 (12.40%) and March 2018 (18.96%), with average delivery durations reaching 15.16 days and 16.30 days respectively.",
+                    "status": "supported",
+                    "evidence": [
+                        {
+                            "tool_call_id": "call_11056074116978273404",
+                            "tool_name": "get_monthly_marketplace_performance",
+                            "supporting_detail": "Nov 2017: late_delivery_rate: 12.4, avg_delivery_days: 15.16, late_orders: 904. Mar 2018: late_delivery_rate: 18.96, avg_delivery_days: 16.3, late_orders: 1328."
+                        }
+                    ],
+                    "explanation": "Monthly trend metrics exactly align with the get_monthly_marketplace_performance tool output.",
+                    "corrected_claim": null
+                },
+                {
+                    "claim": "Late deliveries have significantly longer delivery durations (mean 33.95 days, median 31.25 days) compared to on-time deliveries (mean 11.00 days, median 9.81 days) with a very large effect size (Mann-Whitney U = 556,697,848.5, p < 0.001, Cliff's delta = +0.8943).",
+                    "status": "supported",
+                    "evidence": [
+                        {
+                            "tool_call_id": "call_14624866694637038752",
+                            "tool_name": "run_group_comparison",
+                            "supporting_detail": "n_group1: 6535, group1_mean: 33.95, group1_median: 31.25; n_group2: 89941, group2_mean: 11.00, group2_median: 9.81; test_statistic: 556697848.5, p_value: 0.0, effect_size: 0.8943 (Cliff's delta)"
+                        }
+                    ],
+                    "explanation": "Group comparison statistics match the Mann-Whitney test output on order_performance. The floating-point underflow p-value of 0.0 was correctly interpreted as p < 0.001.",
+                    "corrected_claim": null
+                },
+                {
+                    "claim": "Orders with late deliveries exhibit significantly lower customer review scores (mean 2.27, median 1.00) than on-time deliveries (mean 4.29, median 5.00) with a large negative effect size (Mann-Whitney U = 103,340,050.5, p < 0.001, Cliff's delta = -0.6379).",
+                    "status": "supported",
+                    "evidence": [
+                        {
+                            "tool_call_id": "call_14624866694637038227",
+                            "tool_name": "run_group_comparison",
+                            "supporting_detail": "n_group1: 6382, group1_mean: 2.27, group1_median: 1.0; n_group2: 89448, group2_mean: 4.29, group2_median: 5.0; test_statistic: 103340050.5, p_value: 0.0, effect_size: -0.6379 (Cliff's delta)"
+                        },
+                        {
+                            "tool_call_id": "call_11056074116978273061",
+                            "tool_name": "get_review_delivery_relationship_tool",
+                            "supporting_detail": "Late Delivery average_review_score: 2.27, negative_review_percentage: 62.41%; On-time Delivery average_review_score: 4.29, negative_review_percentage: 9.28%"
+                        }
+                    ],
+                    "explanation": "The drop in review scores and corresponding Mann-Whitney test parameters are fully verified across both review summary and order-level statistical tools.",
+                    "corrected_claim": null
+                },
+                {
+                    "claim": "Total delivery days and average review scores have a statistically significant moderate negative monotonic correlation (Spearman rho = -0.2348, N = 95,830, p < 0.001).",
+                    "status": "supported",
+                    "evidence": [
+                        {
+                            "tool_call_id": "call_684545552729559959",
+                            "tool_name": "run_correlation_analysis",
+                            "supporting_detail": "sample_size: 95830, correlation: -0.23484687037601223, p_value: 0.0, statistically_significant: true"
+                        }
+                    ],
+                    "explanation": "Spearman rank correlation test parameters and significance match the correlation tool output.",
+                    "corrected_claim": null
+                },
+                {
+                    "claim": "Seller-order associations show an overall late rate of 6.69% across 3,095 sellers, with top-volume sellers exhibiting delay rates between 5.24% and 10.50%.",
+                    "status": "supported",
+                    "evidence": [
+                        {
+                            "tool_call_id": "call_11056074116978272375",
+                            "tool_name": "get_seller_performance_summary_tool",
+                            "supporting_detail": "total_sellers: 3095, eligible_seller_order_associations: 97811.0, late_seller_order_associations: 6547.0, late_delivery_rate: 6.69"
+                        },
+                        {
+                            "tool_call_id": "call_15302480347026138952",
+                            "tool_name": "get_top_sellers_tool",
+                            "supporting_detail": "Seller 7a67c85e: 60 late / 1145 eligible = 5.24%; Seller 4869f7a5: 118 late / 1124 eligible = 10.50%"
+                        }
+                    ],
+                    "explanation": "Seller association aggregates and individual top seller rates match the seller overview and top sellers tools.",
+                    "corrected_claim": null
+                }
+            ],
+            "rejected_claims": [
+                {
+                    "claim": "Carrier transit latency versus seller dispatch handling latency directly caused fulfillment delays.",
+                    "status": "unsupported",
+                    "evidence": [
+                        {
+                            "tool_call_id": "call_2801530106674833299",
+                            "tool_name": "inspect_statistical_dataset",
+                            "supporting_detail": "Intermediate operational durations exist only as raw timestamp strings and were not pre-engineered numeric columns; no statistical tests were executed on sub-lead times."
+                        }
+                    ],
+                    "explanation": "Sub-lead times (seller handling duration and carrier transit duration) were not pre-calculated as numeric metrics in the approved statistical datasets, so hypothesis testing decomposing the delay components could not be performed.",
+                    "corrected_claim": "The exact operational breakdown between seller warehouse dispatch latency and carrier transit transit time was not statistically decomposed due to intermediate durations existing solely as uncalculated timestamp fields."
+                }
+            ],
+            "warnings": [
+                "Sub-lead fulfillment times (seller handling time from purchase to carrier pickup, and carrier transit time from pickup to delivery) were not available as numeric fields and remain unanalyzed.",
+                "Observational associations between delivery delays and customer review scores do not establish direct causality, as other factors (e.g., product defects or seller responsiveness) may co-occur with late deliveries.",
+                "Order-level grain (order_performance) and review-level grain (review_delivery) must remain distinct; the statistical comparisons were strictly conducted at the order level."
+            ],
+            "corrections": [
+                "Ensure that any discussion of carrier capacity bottlenecks or warehouse handling delays is presented as a hypothesis or operational limitation, not an empirically verified statistical finding.",
+                "Report all p-values with floating-point underflow as p < 0.001 rather than p = 0.0 in the final business report."
+            ],
+            "missing_evidence": [
+                "Numeric duration columns for seller handling time (order_approved_at to order_delivered_carrier_date) and carrier transit time (order_delivered_carrier_date to order_delivered_customer_date) are required to quantify which fulfillment phase accounts for the delays.",
+                "Carrier identities, route distances, and shipping origin-destination states to assess geographic logistics constraints."
+            ],
+            "feedback": "The investigation passed validation with warnings. All numerical claims, statistical tests (Mann-Whitney U and Spearman rank correlation), sample sizes, and effect sizes are strictly accurate and verifiable against successful tool executions. Both analysts properly distinguished order-level and review-level grains and maintained non-causal language. The report must include a warning clarifying that sub-lead times (seller handling vs. carrier transit) were not tested due to data structure limitations."
+        }
+    ],
+    "validation_status": "passed_with_warnings",
+    "validation_feedback": "The investigation passed validation with warnings. All numerical claims, statistical tests (Mann-Whitney U and Spearman rank correlation), sample sizes, and effect sizes are strictly accurate and verifiable against successful tool executions. Both analysts properly distinguished order-level and review-level grains and maintained non-causal language. The report must include a warning clarifying that sub-lead times (seller handling vs. carrier transit) were not tested due to data structure limitations.",
+    "errors": [],
+    "retry_count": 0,
+    "max_retries": 2,
+    "iteration_count": 1,
+    "max_iterations": 12,
+    "needs_clarification": false,
+    "clarification_question": "",
+    "execution_status": "completed",
+    "final_answer": "{\n  \"report_title\": \"Marketplace Delivery Performance and Associated Customer Outcomes\",\n  \"executive_summary\": \"This investigation analyzes marketplace delivery performance across 96,470 eligible delivered orders to identify operational factors associated with late deliveries and their customer outcome relationships. The overall marketplace baseline late delivery rate is 6.77%, with an average delivery duration of 12.56 days. Late delivery rates fluctuated significantly over time, reaching elevated levels during high-volume periods such as November 2017 (12.40%) and March 2018 (18.96%). Statistical evaluation demonstrates that orders arriving late experienced substantially longer durations (median 31.25 days vs. 9.81 days for on-time orders) and are associated with markedly lower customer review scores (median 1.00 vs. 5.00). Furthermore, variations in delay rates are observed across individual sellers, ranging from 5.24% to 10.50% among top-volume merchants. While delivery duration and delay status show statistically significant negative associations with review scores, sub-lead fulfillment times (such as seller handling versus carrier transit) were unavailable for statistical decomposition, preventing causal attribution to specific logistics phases.\",\n  \"key_findings\": [\n    {\n      \"title\": \"Baseline Delivery Timelines and Delay Prevalence\",\n      \"finding\": \"Across 96,470 eligible delivered orders, the baseline late delivery rate was 6.77% (representing 6,534 late orders), with an overall average delivery duration of 12.56 days.\",\n      \"evidence_references\": [\n        \"call_11056074116978273747\"\n      ]\n    },\n    {\n      \"title\": \"Seasonal Concentration of Delivery Delays\",\n      \"finding\": \"Monthly marketplace performance shows that late delivery rates peaked during seasonal volume surges in November 2017 (12.40% across 7,288 eligible orders, with 904 late orders) and March 2018 (18.96% across 7,003 eligible orders, with 1,328 late orders), with monthly average delivery durations extending to 15.16 days and 16.30 days respectively.\",\n      \"evidence_references\": [\n        \"call_11056074116978273404\"\n      ]\n    },\n    {\n      \"title\": \"Distributional Shift in Delivery Duration for Late Orders\",\n      \"finding\": \"Late deliveries exhibited substantially higher fulfillment durations (mean 33.95 days, median 31.25 days across 6,535 orders) compared to on-time deliveries (mean 11.00 days, median 9.81 days across 89,941 orders), reflecting a very large distributional difference.\",\n      \"evidence_references\": [\n        \"call_14624866694637038752\"\n      ]\n    },\n    {\n      \"title\": \"Customer Review Score Disparity Between Delivery Outcomes\",\n      \"finding\": \"Orders delivered late received markedly lower customer review scores (mean 2.27, median 1.00 across 6,382 orders) compared to on-time orders (mean 4.29, median 5.00 across 89,448 orders). At the review-record level, 62.41% of late-delivery review records (4,000 of 6,409) were negative, compared to 9.28% of on-time review records (8,346 of 89,944). In absolute volume, on-time deliveries accounted for the majority of all recorded negative reviews.\",\n      \"evidence_references\": [\n        \"call_14624866694637038227\",\n        \"call_11056074116978273061\"\n      ]\n    },\n    {\n      \"title\": \"Delivery Duration Monotonic Association with Review Ratings\",\n      \"finding\": \"A statistically significant negative monotonic association was observed between total delivery days and average review scores across 95,830 order observations.\",\n      \"evidence_references\": [\n        \"call_684545552729559959\"\n      ]\n    },\n    {\n      \"title\": \"Seller-Level Delivery Performance Variation\",\n      \"finding\": \"Across 3,095 sellers representing 97,811 eligible seller-order associations, the overall late delivery rate was 6.69% (6,547 late associations). Late delivery rates varied among top-volume merchants, ranging from 5.24% (60 late out of 1,145 eligible orders for seller 7a67c85e) to 10.50% (118 late out of 1,124 eligible orders for seller 4869f7a5).\",\n      \"evidence_references\": [\n        \"call_11056074116978272375\",\n        \"call_15302480347026138952\"\n      ]\n    }\n  ],\n  \"statistical_evidence\": [\n    {\n      \"analysis\": \"Two-sided Mann-Whitney U test comparing delivery duration (in days) between late deliveries (group 1, True) and on-time deliveries (group 2, False) at the order level.\",\n      \"result\": \"Mann-Whitney U = 556,697,848.5, p < 0.001, Cliff's delta = +0.8943. Group 1 (Late, n = 6,535): mean = 33.95 days, median = 31.25 days. Group 2 (On-time, n = 89,941): mean = 11.00 days, median = 9.81 days.\",\n      \"interpretation\": \"The difference between the duration distributions of late and on-time deliveries is statistically significant. The positive Cliff's delta of 0.8943 indicates very strong pairwise stochastic dominance, reflecting that delivery durations for late orders are consistently higher across the distribution.\",\n      \"evidence_references\": [\n        \"call_14624866694637038752\"\n      ]\n    },\n    {\n      \"analysis\": \"Two-sided Mann-Whitney U test comparing average review scores between late deliveries (group 1, True) and on-time deliveries (group 2, False) at the order level.\",\n      \"result\": \"Mann-Whitney U = 103,340,050.5, p < 0.001, Cliff's delta = -0.6379. Group 1 (Late, n = 6,382): mean = 2.27, median = 1.00. Group 2 (On-time, n = 89,448): mean = 4.29, median = 5.00.\",\n      \"interpretation\": \"The difference in review score distributions between late and on-time deliveries is statistically significant. The negative Cliff's delta of -0.6379 indicates substantial pairwise stochastic dominance, with late orders more frequently receiving lower scores. This observational test demonstrates an association between delay status and lower ratings, but does not isolate delivery latency as the sole causal driver.\",\n      \"evidence_references\": [\n        \"call_14624866694637038227\"\n      ]\n    },\n    {\n      \"analysis\": \"Spearman rank correlation between total delivery duration (delivery_days) and average review score at the order level.\",\n      \"result\": \"Spearman rho = -0.2348, sample size N = 95,830, p < 0.001.\",\n      \"interpretation\": \"A statistically significant moderate negative monotonic relationship exists between fulfillment elapsed days and review scores. As delivery durations increase, customer review scores monotonically decrease, though duration alone accounts for only part of the variation in customer ratings.\",\n      \"evidence_references\": [\n        \"call_684545552729559959\"\n      ]\n    }\n  ],\n  \"business_implications\": [\n    \"Observed surges in late delivery rates in November 2017 (12.40%) and March 2018 (18.96%) coincide with high marketplace order volumes, suggesting potential fulfillment throughput constraints during demand peaks that warrant operational capacity planning.\",\n    \"Late deliveries are associated with a substantial within-group negative review rate (62.41% at the review-record level, compared to 9.28% for on-time deliveries), indicating that delayed fulfillment is strongly linked to adverse customer sentiment.\",\n    \"Although late deliveries have a higher proportion of negative reviews, on-time deliveries account for the absolute majority of negative review records (8,346 reviews vs. 4,000 for late deliveries), demonstrating that factors beyond delivery timeliness (such as product quality or description accuracy) also co-occur with customer dissatisfaction.\",\n    \"Performance differences among high-volume sellers (delay rates ranging from 5.24% to 10.50%) indicate that merchant-specific operational procedures or localized logistics arrangements may correlate with fulfillment reliability.\",\n    \"The operational cause of extended transit cannot be definitively attributed to seller dispatch delay versus carrier transport because fulfillment sub-lead times were not isolated in the dataset.\"\n  ],\n  \"recommendations\": [\n    {\n      \"priority\": \"high\",\n      \"recommendation\": \"Conduct an operational investigation to calculate and analyze fulfillment sub-lead times, separating seller dispatch handling time from carrier transit time.\",\n      \"rationale\": \"The current dataset provides overall delivery duration but lacks decomposed numeric metrics for dispatch latency (order approval to carrier handover) and transit latency (handover to final delivery), preventing attribution to seller or carrier operational bottlenecks.\",\n      \"evidence_references\": [\n        \"call_14624866694637038752\",\n        \"call_11056074116978273747\"\n      ],\n      \"expected_outcome\": \"Potential identification of whether delays are more heavily concentrated in warehouse handling or carrier transport, enabling targeted logistics operational reviews.\"\n    },\n    {\n      \"priority\": \"medium\",\n      \"recommendation\": \"Establish peak-season operational planning and dynamic delivery date estimation models, particularly prior to seasonal volume spikes observed in late Q4 and late Q1.\",\n      \"rationale\": \"Late delivery rates increased to 12.40% in November 2017 and 18.96% in March 2018, coinciding with average delivery durations reaching 15.16 and 16.30 days.\",\n      \"evidence_references\": [\n        \"call_11056074116978273404\"\n      ],\n      \"expected_outcome\": \"Potential mitigation of late-delivery spikes through more accurate customer delivery promise dates and calibrated capacity management during surge periods.\"\n    },\n    {\n      \"priority\": \"medium\",\n      \"recommendation\": \"Implement qualitative review content analyses for the 8,346 negative reviews received on on-time deliveries, alongside merchant-specific fulfillment audits for high-delay sellers.\",\n      \"rationale\": \"On-time deliveries account for the majority of total negative reviews in absolute terms, and delay rates among top sellers vary by more than two-fold (5.24% vs. 10.50%).\",\n      \"evidence_references\": [\n        \"call_11056074116978273061\",\n        \"call_15302480347026138952\"\n      ],\n      \"expected_outcome\": \"Potential discovery of non-logistical drivers of negative feedback (e.g., product defects or packaging issues) and opportunities to share operational best practices across merchant cohorts.\"\n    }\n  ],\n  \"limitations\": [\n    \"Sub-lead fulfillment times—specifically seller handling duration (purchase approval to carrier pickup) and carrier transit duration (carrier pickup to customer delivery)—were not available as numeric metrics in the analysis tables; consequently, fulfillment delay decomposition could not be tested.\",\n    \"Observational design: The documented associations between late delivery status, delivery duration, and customer review scores do not establish direct causality, as unobserved confounders (such as product defect rates, seller communication, or regional logistics disruptions) may co-occur with delivery delays.\",\n    \"Data grain distinction: Statistical hypothesis tests were executed strictly at the order-level grain (order_performance, N = 99,441), whereas review analyses include review-record-level data (review_delivery) where unique orders and review counts differ slightly due to multiple reviews or unclassified records.\",\n    \"Unclassified delivery records: The 'Not Eligible / Unknown' delivery group (2,871 review records) has missing delivery milestones, and its operational fulfillment status cannot be classified as lost, canceled, or delayed without further verification.\"\n  ],\n  \"conclusion\": \"The analysis confirms that delivery delays on the marketplace are associated with longer total fulfillment durations (median 31.25 vs. 9.81 days) and lower customer review scores (median 1.00 vs. 5.00), with delay prevalence peaking during seasonal demand surges (reaching 18.96% in March 2018). While late deliveries have a higher internal rate of negative ratings, on-time orders represent the majority of negative reviews in absolute volume. Because the dataset did not support decomposition of seller dispatch handling versus carrier transit times, further data engineering and causal investigation are recommended before implementing specific logistics interventions.\"\n}"
+}

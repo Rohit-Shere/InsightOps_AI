@@ -1,0 +1,98 @@
+{
+    "report_title": "Analysis of Customer Review Scores and Delivery Performance",
+    "executive_summary": "An evaluation of 99,224 customer review records indicates that 14.69% (14,575 records) are negative (1 and 2 stars). While late deliveries show a strong statistical association with lower customer ratings—exhibiting a 62.41% negative review rate compared to 9.28% for on-time deliveries—delivery timing does not explain all low scores. In absolute volume, 57.26% of all negative reviews (8,346 records) originate from orders delivered on time. Consequently, customer dissatisfaction is observed across both late and on-time fulfillment, indicating that factors beyond delivery delays contribute to negative ratings.",
+    "key_findings": [
+        {
+            "title": "Overall Distribution of Review Scores",
+            "finding": "Negative reviews (1 and 2 stars) constitute 14.69% of all customer review records (14,575 out of 99,224 records). Specifically, 1-star reviews represent 11.51% (11,424 records) and 2-star reviews represent 3.18% (3,151 records), with 5-star ratings being the most frequent at 57.78% (57,328 records).",
+            "evidence_references": [
+                "call_5725003794126964457",
+                "call_1673051678889498208"
+            ]
+        },
+        {
+            "title": "Review Rates by Delivery Timeliness Category",
+            "finding": "Orders delivered past the estimated delivery date show a negative review rate of 62.41% (4,000 out of 6,409 records) with an average score of 2.27. In contrast, orders delivered on time exhibit a negative review rate of 9.28% (8,346 out of 89,944 records) with an average score of 4.29.",
+            "evidence_references": [
+                "call_5725003794126962738"
+            ]
+        },
+        {
+            "title": "Volume Share of Negative Reviews Among On-Time Orders",
+            "finding": "Of all 14,575 negative review records in the dataset, 57.26% (8,346 records) correspond to orders that were delivered on time, while late deliveries account for 27.44% (4,000 records) and unclassified deliveries account for 15.29% (2,229 records).",
+            "evidence_references": [
+                "call_5725003794126962738"
+            ]
+        }
+    ],
+    "statistical_evidence": [
+        {
+            "analysis": "Two-sided Mann-Whitney U test comparing review score distributions between late and on-time deliveries",
+            "result": "Mann-Whitney U = 104,406,954.0, p < 0.001, Cliff's delta = -0.638 (late group median = 1.0, N = 6,409; on-time group median = 5.0, N = 89,944)",
+            "interpretation": "The review score distribution for late deliveries is stochastically dominated by that of on-time deliveries. The negative Cliff's delta of -0.638 indicates a substantial shift toward lower scores in pairwise comparisons between late and on-time delivery records.",
+            "evidence_references": [
+                "call_5983079089834756803"
+            ]
+        },
+        {
+            "analysis": "Two-sample confidence interval for the difference in mean review scores between late and on-time deliveries",
+            "result": "Estimated mean difference = -2.02 points (late mean = 2.27, on-time mean = 4.29; 95% CI: [-2.06, -1.98], standard error = 0.020, df = 6,905.61)",
+            "interpretation": "Review records for late deliveries have an estimated average rating deficit of 2.02 points on a 5-point scale compared to on-time deliveries, with the true population mean difference estimated between -2.06 and -1.98 points at the 95% confidence level.",
+            "evidence_references": [
+                "call_5821066313001915848"
+            ]
+        },
+        {
+            "analysis": "Spearman rank correlation between delivery transit duration in days and customer review scores",
+            "result": "Spearman rho = -0.234, p < 0.001, sample size N = 96,359 review records",
+            "interpretation": "There is a statistically significant, weak-to-moderate negative monotonic correlation between the number of transit days and the customer review score.",
+            "evidence_references": [
+                "call_4963750996074951180"
+            ]
+        }
+    ],
+    "business_implications": [
+        "Late delivery is strongly associated with an increased likelihood of negative feedback (62.41% vs 9.28%), indicating that fulfillment delays coincide with lower customer satisfaction.",
+        "Because 57.26% of all negative reviews occur on orders delivered on time, resolving delivery delays alone will not address the majority of negative customer ratings.",
+        "A substantial proportion of low ratings among on-time orders suggests potential issues unrelated to transit time—such as product quality, seller communication, catalog accuracy, or packaging—which warrant focused empirical investigation.",
+        "The 2,871 review records categorized as 'Not Eligible / Unknown' have a high negative review rate (77.64% across 2,229 records) and a low average score of 1.76, pointing to operational tracking gaps or unrecorded milestone events that coincide with customer dissatisfaction."
+    ],
+    "recommendations": [
+        {
+            "priority": "high",
+            "recommendation": "Conduct qualitative text and sentiment analysis on the 40,968 review comment messages, specifically segmenting the 8,346 negative reviews from on-time deliveries.",
+            "rationale": "Over half (57.26%) of all negative reviews stem from on-time deliveries where transit delay is not an explanatory factor, yet qualitative feedback has not been systematically categorized.",
+            "evidence_references": [
+                "call_5725003794126962738"
+            ],
+            "expected_outcome": "Potential identification of non-logistical dissatisfaction themes (such as product defects, incorrect items, or packaging damage) to guide product and vendor policies."
+        },
+        {
+            "priority": "medium",
+            "recommendation": "Audit data integrity and fulfillment milestones for the 2,871 records categorized as 'Not Eligible / Unknown'.",
+            "rationale": "Records lacking valid delivery tracking dates display a 77.64% negative review rate and an average score of 1.76, but the underlying operational causes remain unverified.",
+            "evidence_references": [
+                "call_5725003794126962738"
+            ],
+            "expected_outcome": "Potential clarification of tracking failures, shipment exceptions, or unrecorded deliveries to improve order tracking visibility."
+        },
+        {
+            "priority": "medium",
+            "recommendation": "Evaluate operational factors associated with transit duration and estimated delivery date accuracy.",
+            "rationale": "Delivery transit days show a statistically significant negative monotonic relationship with customer scores (Spearman rho = -0.234, p < 0.001), and late deliveries display an estimated mean rating deficit of -2.02 points.",
+            "evidence_references": [
+                "call_4963750996074951180",
+                "call_5821066313001915848",
+                "call_5983079089834756803"
+            ],
+            "expected_outcome": "Potential mitigation of delivery delays and improved alignment between estimated and actual delivery dates."
+        }
+    ],
+    "limitations": [
+        "The analytical dataset is structured at the review-record level (99,224 records) rather than unique orders (98,673 orders) or unique customers (95,380 customers), introducing potential non-independence due to minor duplicate records.",
+        "The analysis is strictly observational; observed associations between delivery delays and review ratings do not establish a sole causal mechanism.",
+        "Qualitative review comment text present in 40,968 records was not semantically analyzed, leaving non-logistical hypotheses regarding product quality or merchant service unverified.",
+        "The operational context of the 2,871 'Not Eligible / Unknown' delivery records is undetermined due to missing delivery timestamps."
+    ],
+    "conclusion": "Customer dissatisfaction is characterized by two distinct phenomena: late deliveries are associated with a severe negative review rate (62.41%) and a rating deficit of -2.02 points compared to on-time deliveries, yet on-time deliveries account for the majority (57.26%) of all negative reviews by volume. Addressing customer ratings requires monitoring logistics performance alongside further analysis of customer feedback to identify non-delivery drivers."
+}

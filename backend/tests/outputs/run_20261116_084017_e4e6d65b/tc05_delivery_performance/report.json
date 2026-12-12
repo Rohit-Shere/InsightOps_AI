@@ -1,0 +1,121 @@
+{
+    "report_title": "Marketplace Delivery Performance and Associated Customer Outcomes",
+    "executive_summary": "This investigation analyzes marketplace delivery performance across 96,470 eligible delivered orders to identify operational factors associated with late deliveries and their customer outcome relationships. The overall marketplace baseline late delivery rate is 6.77%, with an average delivery duration of 12.56 days. Late delivery rates fluctuated significantly over time, reaching elevated levels during high-volume periods such as November 2017 (12.40%) and March 2018 (18.96%). Statistical evaluation demonstrates that orders arriving late experienced substantially longer durations (median 31.25 days vs. 9.81 days for on-time orders) and are associated with markedly lower customer review scores (median 1.00 vs. 5.00). Furthermore, variations in delay rates are observed across individual sellers, ranging from 5.24% to 10.50% among top-volume merchants. While delivery duration and delay status show statistically significant negative associations with review scores, sub-lead fulfillment times (such as seller handling versus carrier transit) were unavailable for statistical decomposition, preventing causal attribution to specific logistics phases.",
+    "key_findings": [
+        {
+            "title": "Baseline Delivery Timelines and Delay Prevalence",
+            "finding": "Across 96,470 eligible delivered orders, the baseline late delivery rate was 6.77% (representing 6,534 late orders), with an overall average delivery duration of 12.56 days.",
+            "evidence_references": [
+                "call_11056074116978273747"
+            ]
+        },
+        {
+            "title": "Seasonal Concentration of Delivery Delays",
+            "finding": "Monthly marketplace performance shows that late delivery rates peaked during seasonal volume surges in November 2017 (12.40% across 7,288 eligible orders, with 904 late orders) and March 2018 (18.96% across 7,003 eligible orders, with 1,328 late orders), with monthly average delivery durations extending to 15.16 days and 16.30 days respectively.",
+            "evidence_references": [
+                "call_11056074116978273404"
+            ]
+        },
+        {
+            "title": "Distributional Shift in Delivery Duration for Late Orders",
+            "finding": "Late deliveries exhibited substantially higher fulfillment durations (mean 33.95 days, median 31.25 days across 6,535 orders) compared to on-time deliveries (mean 11.00 days, median 9.81 days across 89,941 orders), reflecting a very large distributional difference.",
+            "evidence_references": [
+                "call_14624866694637038752"
+            ]
+        },
+        {
+            "title": "Customer Review Score Disparity Between Delivery Outcomes",
+            "finding": "Orders delivered late received markedly lower customer review scores (mean 2.27, median 1.00 across 6,382 orders) compared to on-time orders (mean 4.29, median 5.00 across 89,448 orders). At the review-record level, 62.41% of late-delivery review records (4,000 of 6,409) were negative, compared to 9.28% of on-time review records (8,346 of 89,944). In absolute volume, on-time deliveries accounted for the majority of all recorded negative reviews.",
+            "evidence_references": [
+                "call_14624866694637038227",
+                "call_11056074116978273061"
+            ]
+        },
+        {
+            "title": "Delivery Duration Monotonic Association with Review Ratings",
+            "finding": "A statistically significant negative monotonic association was observed between total delivery days and average review scores across 95,830 order observations.",
+            "evidence_references": [
+                "call_684545552729559959"
+            ]
+        },
+        {
+            "title": "Seller-Level Delivery Performance Variation",
+            "finding": "Across 3,095 sellers representing 97,811 eligible seller-order associations, the overall late delivery rate was 6.69% (6,547 late associations). Late delivery rates varied among top-volume merchants, ranging from 5.24% (60 late out of 1,145 eligible orders for seller 7a67c85e) to 10.50% (118 late out of 1,124 eligible orders for seller 4869f7a5).",
+            "evidence_references": [
+                "call_11056074116978272375",
+                "call_15302480347026138952"
+            ]
+        }
+    ],
+    "statistical_evidence": [
+        {
+            "analysis": "Two-sided Mann-Whitney U test comparing delivery duration (in days) between late deliveries (group 1, True) and on-time deliveries (group 2, False) at the order level.",
+            "result": "Mann-Whitney U = 556,697,848.5, p < 0.001, Cliff's delta = +0.8943. Group 1 (Late, n = 6,535): mean = 33.95 days, median = 31.25 days. Group 2 (On-time, n = 89,941): mean = 11.00 days, median = 9.81 days.",
+            "interpretation": "The difference between the duration distributions of late and on-time deliveries is statistically significant. The positive Cliff's delta of 0.8943 indicates very strong pairwise stochastic dominance, reflecting that delivery durations for late orders are consistently higher across the distribution.",
+            "evidence_references": [
+                "call_14624866694637038752"
+            ]
+        },
+        {
+            "analysis": "Two-sided Mann-Whitney U test comparing average review scores between late deliveries (group 1, True) and on-time deliveries (group 2, False) at the order level.",
+            "result": "Mann-Whitney U = 103,340,050.5, p < 0.001, Cliff's delta = -0.6379. Group 1 (Late, n = 6,382): mean = 2.27, median = 1.00. Group 2 (On-time, n = 89,448): mean = 4.29, median = 5.00.",
+            "interpretation": "The difference in review score distributions between late and on-time deliveries is statistically significant. The negative Cliff's delta of -0.6379 indicates substantial pairwise stochastic dominance, with late orders more frequently receiving lower scores. This observational test demonstrates an association between delay status and lower ratings, but does not isolate delivery latency as the sole causal driver.",
+            "evidence_references": [
+                "call_14624866694637038227"
+            ]
+        },
+        {
+            "analysis": "Spearman rank correlation between total delivery duration (delivery_days) and average review score at the order level.",
+            "result": "Spearman rho = -0.2348, sample size N = 95,830, p < 0.001.",
+            "interpretation": "A statistically significant moderate negative monotonic relationship exists between fulfillment elapsed days and review scores. As delivery durations increase, customer review scores monotonically decrease, though duration alone accounts for only part of the variation in customer ratings.",
+            "evidence_references": [
+                "call_684545552729559959"
+            ]
+        }
+    ],
+    "business_implications": [
+        "Observed surges in late delivery rates in November 2017 (12.40%) and March 2018 (18.96%) coincide with high marketplace order volumes, suggesting potential fulfillment throughput constraints during demand peaks that warrant operational capacity planning.",
+        "Late deliveries are associated with a substantial within-group negative review rate (62.41% at the review-record level, compared to 9.28% for on-time deliveries), indicating that delayed fulfillment is strongly linked to adverse customer sentiment.",
+        "Although late deliveries have a higher proportion of negative reviews, on-time deliveries account for the absolute majority of negative review records (8,346 reviews vs. 4,000 for late deliveries), demonstrating that factors beyond delivery timeliness (such as product quality or description accuracy) also co-occur with customer dissatisfaction.",
+        "Performance differences among high-volume sellers (delay rates ranging from 5.24% to 10.50%) indicate that merchant-specific operational procedures or localized logistics arrangements may correlate with fulfillment reliability.",
+        "The operational cause of extended transit cannot be definitively attributed to seller dispatch delay versus carrier transport because fulfillment sub-lead times were not isolated in the dataset."
+    ],
+    "recommendations": [
+        {
+            "priority": "high",
+            "recommendation": "Conduct an operational investigation to calculate and analyze fulfillment sub-lead times, separating seller dispatch handling time from carrier transit time.",
+            "rationale": "The current dataset provides overall delivery duration but lacks decomposed numeric metrics for dispatch latency (order approval to carrier handover) and transit latency (handover to final delivery), preventing attribution to seller or carrier operational bottlenecks.",
+            "evidence_references": [
+                "call_14624866694637038752",
+                "call_11056074116978273747"
+            ],
+            "expected_outcome": "Potential identification of whether delays are more heavily concentrated in warehouse handling or carrier transport, enabling targeted logistics operational reviews."
+        },
+        {
+            "priority": "medium",
+            "recommendation": "Establish peak-season operational planning and dynamic delivery date estimation models, particularly prior to seasonal volume spikes observed in late Q4 and late Q1.",
+            "rationale": "Late delivery rates increased to 12.40% in November 2017 and 18.96% in March 2018, coinciding with average delivery durations reaching 15.16 and 16.30 days.",
+            "evidence_references": [
+                "call_11056074116978273404"
+            ],
+            "expected_outcome": "Potential mitigation of late-delivery spikes through more accurate customer delivery promise dates and calibrated capacity management during surge periods."
+        },
+        {
+            "priority": "medium",
+            "recommendation": "Implement qualitative review content analyses for the 8,346 negative reviews received on on-time deliveries, alongside merchant-specific fulfillment audits for high-delay sellers.",
+            "rationale": "On-time deliveries account for the majority of total negative reviews in absolute terms, and delay rates among top sellers vary by more than two-fold (5.24% vs. 10.50%).",
+            "evidence_references": [
+                "call_11056074116978273061",
+                "call_15302480347026138952"
+            ],
+            "expected_outcome": "Potential discovery of non-logistical drivers of negative feedback (e.g., product defects or packaging issues) and opportunities to share operational best practices across merchant cohorts."
+        }
+    ],
+    "limitations": [
+        "Sub-lead fulfillment times—specifically seller handling duration (purchase approval to carrier pickup) and carrier transit duration (carrier pickup to customer delivery)—were not available as numeric metrics in the analysis tables; consequently, fulfillment delay decomposition could not be tested.",
+        "Observational design: The documented associations between late delivery status, delivery duration, and customer review scores do not establish direct causality, as unobserved confounders (such as product defect rates, seller communication, or regional logistics disruptions) may co-occur with delivery delays.",
+        "Data grain distinction: Statistical hypothesis tests were executed strictly at the order-level grain (order_performance, N = 99,441), whereas review analyses include review-record-level data (review_delivery) where unique orders and review counts differ slightly due to multiple reviews or unclassified records.",
+        "Unclassified delivery records: The 'Not Eligible / Unknown' delivery group (2,871 review records) has missing delivery milestones, and its operational fulfillment status cannot be classified as lost, canceled, or delayed without further verification."
+    ],
+    "conclusion": "The analysis confirms that delivery delays on the marketplace are associated with longer total fulfillment durations (median 31.25 vs. 9.81 days) and lower customer review scores (median 1.00 vs. 5.00), with delay prevalence peaking during seasonal demand surges (reaching 18.96% in March 2018). While late deliveries have a higher internal rate of negative ratings, on-time orders represent the majority of negative reviews in absolute volume. Because the dataset did not support decomposition of seller dispatch handling versus carrier transit times, further data engineering and causal investigation are recommended before implementing specific logistics interventions."
+}

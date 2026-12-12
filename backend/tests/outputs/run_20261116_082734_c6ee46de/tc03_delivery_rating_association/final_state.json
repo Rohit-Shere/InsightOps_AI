@@ -1,0 +1,740 @@
+{
+    "user_query": "Is delivery delay associated with lower review scores?",
+    "messages": [
+        {
+            "content": "Is delivery delay associated with lower review scores?",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "human",
+            "name": null,
+            "id": "2ad7535c-4baf-482d-9694-c80be47b6864"
+        },
+        {
+            "content": "The user is asking whether delivery delay correlates with lower review scores. The business analyst first inspects review score distributions across delivery timeliness categories in the review_delivery dataset. Then, the statistical analyst performs hypothesis testing and correlation analysis to statistically evaluate the relationship.",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "ai",
+            "name": null,
+            "id": "e4902171-239f-4ffc-866b-43362b1bcf3a",
+            "tool_calls": [],
+            "invalid_tool_calls": [],
+            "usage_metadata": null
+        }
+    ],
+    "intent": "investigate_delivery_delay_vs_review_scores",
+    "execution_plan": [
+        {
+            "agent": "business_analyst",
+            "objective": "Analyze average review scores and rating distributions across on-time versus delayed delivery orders.",
+            "tool_categories": [
+                "reviews",
+                "marketplace"
+            ],
+            "datasets": [
+                "review_delivery"
+            ]
+        },
+        {
+            "agent": "statistical_analyst",
+            "objective": "Perform statistical hypothesis testing and correlation analysis to assess whether delivery delay is significantly associated with lower review scores.",
+            "tool_categories": [
+                "statistics"
+            ],
+            "datasets": [
+                "review_delivery"
+            ]
+        },
+        {
+            "agent": "evidence_validator",
+            "objective": "Validate analytical findings, calculations, data quality and supporting evidence.",
+            "tool_categories": [],
+            "datasets": []
+        },
+        {
+            "agent": "report_generator",
+            "objective": "Prepare the final business report using validated findings and evidence.",
+            "tool_categories": [],
+            "datasets": []
+        }
+    ],
+    "active_agents": [
+        "business_analyst",
+        "statistical_analyst",
+        "evidence_validator",
+        "report_generator"
+    ],
+    "current_agent": "report_generator",
+    "next_agent": "END",
+    "current_task": {},
+    "selected_tool_categories": [
+        "reviews",
+        "marketplace",
+        "statistics"
+    ],
+    "selected_datasets": [
+        "review_delivery"
+    ],
+    "data_caveats": [],
+    "tool_calls": [
+        {
+            "agent": "business_analyst",
+            "tool_name": "get_review_delivery_relationship_tool",
+            "arguments": {},
+            "tool_call_id": "call_15897589426298143047"
+        },
+        {
+            "agent": "statistical_analyst",
+            "tool_name": "inspect_statistical_dataset",
+            "arguments": {
+                "dataset_name": "review_delivery"
+            },
+            "tool_call_id": "call_834390483817651768"
+        },
+        {
+            "agent": "statistical_analyst",
+            "tool_name": "run_group_comparison",
+            "arguments": {
+                "alternative": "two-sided",
+                "dataset_name": "review_delivery",
+                "target_column": "review_score",
+                "group1_value": "True",
+                "method": "mannwhitney",
+                "group2_value": "False",
+                "group_column": "is_late_delivery"
+            },
+            "tool_call_id": "call_18405023427703063509"
+        },
+        {
+            "agent": "statistical_analyst",
+            "tool_name": "run_difference_confidence_interval",
+            "arguments": {
+                "target_column": "review_score",
+                "confidence_level": 0.95,
+                "group1_value": "True",
+                "dataset_name": "review_delivery",
+                "group2_value": "False",
+                "group_column": "is_late_delivery"
+            },
+            "tool_call_id": "call_9859560556623987039"
+        },
+        {
+            "agent": "statistical_analyst",
+            "tool_name": "run_correlation_analysis",
+            "arguments": {
+                "dataset_name": "review_delivery",
+                "column1": "delivery_days",
+                "column2": "review_score",
+                "method": "spearman"
+            },
+            "tool_call_id": "call_11914587573409685025"
+        },
+        {
+            "agent": "statistical_analyst",
+            "tool_name": "run_descriptive_analysis",
+            "arguments": {
+                "dataset_name": "review_delivery",
+                "columns": [
+                    "review_score",
+                    "delivery_days"
+                ]
+            },
+            "tool_call_id": "call_716008340585923032"
+        }
+    ],
+    "tool_results": [
+        {
+            "agent": "business_analyst",
+            "tool_name": "get_review_delivery_relationship_tool",
+            "tool_call_id": "call_15897589426298143047",
+            "result": "[{\"delivery_group\": \"Late Delivery\", \"review_records\": 6409, \"unique_orders\": 6381, \"average_review_score\": 2.27, \"negative_reviews\": 4000, \"negative_review_percentage\": 62.41}, {\"delivery_group\": \"On-time Delivery\", \"review_records\": 89944, \"unique_orders\": 89443, \"average_review_score\": 4.29, \"negative_reviews\": 8346, \"negative_review_percentage\": 9.28}, {\"delivery_group\": \"Not Eligible / Unknown\", \"review_records\": 2871, \"unique_orders\": 2849, \"average_review_score\": 1.76, \"negative_reviews\": 2229, \"negative_review_percentage\": 77.64}]"
+        },
+        {
+            "agent": "statistical_analyst",
+            "tool_name": "inspect_statistical_dataset",
+            "tool_call_id": "call_834390483817651768",
+            "result": {
+                "success": true,
+                "dataset": "review_delivery",
+                "grain": "One row per review record",
+                "numeric_columns": [
+                    "review_score",
+                    "delivery_days"
+                ],
+                "categorical_columns": [
+                    "order_status"
+                ],
+                "boolean_columns": [
+                    "is_late_delivery"
+                ],
+                "date_columns": [
+                    "review_creation_date",
+                    "review_answer_timestamp",
+                    "order_purchase_timestamp",
+                    "order_delivered_customer_date",
+                    "order_estimated_delivery_date"
+                ],
+                "identifier_columns": [
+                    "review_id",
+                    "order_id",
+                    "customer_unique_id"
+                ],
+                "caveats": [
+                    "Review IDs are not unique; investigate duplicate records.",
+                    "Multiple review records may relate to the same order.",
+                    "Review scores are ordinal ratings."
+                ]
+            }
+        },
+        {
+            "agent": "statistical_analyst",
+            "tool_name": "run_group_comparison",
+            "tool_call_id": "call_18405023427703063509",
+            "result": {
+                "success": true,
+                "dataset": "review_delivery",
+                "grain": "One row per review record",
+                "row_count": 99224,
+                "analysis": {
+                    "success": true,
+                    "analysis_type": "independent_groups",
+                    "input_rows": 99224,
+                    "input_columns": [
+                        "review_id",
+                        "order_id",
+                        "review_score",
+                        "review_comment_title",
+                        "review_comment_message",
+                        "review_creation_date",
+                        "review_answer_timestamp",
+                        "order_status",
+                        "order_purchase_timestamp",
+                        "order_delivered_customer_date",
+                        "order_estimated_delivery_date",
+                        "customer_unique_id",
+                        "delivery_days",
+                        "is_late_delivery"
+                    ],
+                    "result": {
+                        "test": "mannwhitney",
+                        "alternative": "two-sided",
+                        "group1": "True",
+                        "group2": "False",
+                        "n_group1": 6409,
+                        "n_group2": 89944,
+                        "group1_mean": 2.271025120923701,
+                        "group2_mean": 4.289980432268967,
+                        "group1_median": 1.0,
+                        "group2_median": 5.0,
+                        "test_statistic": 104406954.0,
+                        "p_value": 0.0,
+                        "alpha": 0.05,
+                        "reject_null": true,
+                        "effect_size": -0.637759543786174,
+                        "effect_size_name": "Cliff's delta"
+                    }
+                },
+                "data_caveats": [
+                    "Review IDs are not unique; investigate duplicate records.",
+                    "Multiple review records may relate to the same order.",
+                    "Review scores are ordinal ratings."
+                ]
+            }
+        },
+        {
+            "agent": "statistical_analyst",
+            "tool_name": "run_difference_confidence_interval",
+            "tool_call_id": "call_9859560556623987039",
+            "result": {
+                "success": true,
+                "dataset": "review_delivery",
+                "grain": "One row per review record",
+                "row_count": 99224,
+                "analysis": {
+                    "success": true,
+                    "analysis_type": "difference_confidence_interval",
+                    "input_rows": 99224,
+                    "input_columns": [
+                        "review_id",
+                        "order_id",
+                        "review_score",
+                        "review_comment_title",
+                        "review_comment_message",
+                        "review_creation_date",
+                        "review_answer_timestamp",
+                        "order_status",
+                        "order_purchase_timestamp",
+                        "order_delivered_customer_date",
+                        "order_estimated_delivery_date",
+                        "customer_unique_id",
+                        "delivery_days",
+                        "is_late_delivery"
+                    ],
+                    "result": {
+                        "group1": true,
+                        "group2": false,
+                        "n_group1": 6409,
+                        "n_group2": 89944,
+                        "mean_group1": 2.271025120923701,
+                        "mean_group2": 4.289980432268967,
+                        "mean_difference": -2.018955311345266,
+                        "standard_error": 0.019996488186815417,
+                        "degrees_of_freedom": 6905.612357030339,
+                        "confidence_level": 0.95,
+                        "lower_bound": -2.058154578546077,
+                        "upper_bound": -1.9797560441444553
+                    }
+                },
+                "data_caveats": [
+                    "Review IDs are not unique; investigate duplicate records.",
+                    "Multiple review records may relate to the same order.",
+                    "Review scores are ordinal ratings."
+                ]
+            }
+        },
+        {
+            "agent": "statistical_analyst",
+            "tool_name": "run_correlation_analysis",
+            "tool_call_id": "call_11914587573409685025",
+            "result": {
+                "success": true,
+                "dataset": "review_delivery",
+                "grain": "One row per review record",
+                "row_count": 99224,
+                "analysis": {
+                    "success": true,
+                    "analysis_type": "correlation",
+                    "input_rows": 99224,
+                    "input_columns": [
+                        "review_id",
+                        "order_id",
+                        "review_score",
+                        "review_comment_title",
+                        "review_comment_message",
+                        "review_creation_date",
+                        "review_answer_timestamp",
+                        "order_status",
+                        "order_purchase_timestamp",
+                        "order_delivered_customer_date",
+                        "order_estimated_delivery_date",
+                        "customer_unique_id",
+                        "delivery_days",
+                        "is_late_delivery"
+                    ],
+                    "result": {
+                        "variable_1": "delivery_days",
+                        "variable_2": "review_score",
+                        "method": "spearman",
+                        "sample_size": 96359,
+                        "correlation": -0.23441220411395522,
+                        "p_value": 0.0,
+                        "alpha": 0.05,
+                        "statistically_significant": true
+                    }
+                },
+                "data_caveats": [
+                    "Review IDs are not unique; investigate duplicate records.",
+                    "Multiple review records may relate to the same order.",
+                    "Review scores are ordinal ratings."
+                ]
+            }
+        },
+        {
+            "agent": "statistical_analyst",
+            "tool_name": "run_descriptive_analysis",
+            "tool_call_id": "call_716008340585923032",
+            "result": {
+                "success": true,
+                "dataset": "review_delivery",
+                "grain": "One row per review record",
+                "row_count": 99224,
+                "analysis": {
+                    "success": true,
+                    "analysis_type": "descriptive",
+                    "input_rows": 99224,
+                    "input_columns": [
+                        "review_id",
+                        "order_id",
+                        "review_score",
+                        "review_comment_title",
+                        "review_comment_message",
+                        "review_creation_date",
+                        "review_answer_timestamp",
+                        "order_status",
+                        "order_purchase_timestamp",
+                        "order_delivered_customer_date",
+                        "order_estimated_delivery_date",
+                        "customer_unique_id",
+                        "delivery_days",
+                        "is_late_delivery"
+                    ],
+                    "result": [
+                        {
+                            "variable": "review_score",
+                            "count": 99224,
+                            "missing": 0,
+                            "mean": 4.08642062404257,
+                            "median": 5.0,
+                            "std": 1.3475791311150982,
+                            "variance": 1.8159695146169232,
+                            "min": 1.0,
+                            "max": 5.0,
+                            "range": 4.0,
+                            "skewness": -1.3643857064388196,
+                            "kurtosis": 0.5076529138145544,
+                            "p25": 4.0,
+                            "p50": 5.0,
+                            "p75": 5.0,
+                            "iqr": 1.0
+                        },
+                        {
+                            "variable": "delivery_days",
+                            "count": 96359,
+                            "missing": 2865,
+                            "mean": 12.523357255977166,
+                            "median": 10.211944444444445,
+                            "std": 9.457568012876282,
+                            "variance": 89.4455927181806,
+                            "min": 0.5334143518518518,
+                            "max": 208.35175925925927,
+                            "range": 207.8183449074074,
+                            "skewness": 3.7695658793451847,
+                            "kurtosis": 38.273899728456286,
+                            "p25": 6.763587962962963,
+                            "p50": 10.211944444444445,
+                            "p75": 15.687430555555554,
+                            "iqr": 8.923842592592592
+                        }
+                    ]
+                },
+                "data_caveats": [
+                    "Review IDs are not unique; investigate duplicate records.",
+                    "Multiple review records may relate to the same order.",
+                    "Review scores are ordinal ratings."
+                ]
+            }
+        }
+    ],
+    "agent_outputs": [
+        {
+            "agent": "business_analyst",
+            "objective": "Analyze average review scores and rating distributions across on-time versus delayed delivery orders.",
+            "tool_categories": [
+                "reviews",
+                "marketplace"
+            ],
+            "datasets": [
+                "review_delivery"
+            ],
+            "tools_used": [
+                "get_review_delivery_relationship_tool"
+            ],
+            "findings": [
+                {
+                    "type": "text",
+                    "text": "### Business Question\nIs delivery delay associated with lower review scores?\n\n---\n\n### Analytical Work Performed\nTo investigate whether delivery delays correlate with diminished customer review scores, the `review_delivery` analytical dataset was examined via the `get_review_delivery_relationship_tool`. Review volumes, unique order counts, average review ratings, and negative review shares (ratings of 1–2) were evaluated across delivery performance segments: **On-time Delivery**, **Late Delivery**, and **Not Eligible / Unknown**.\n\n---\n\n### Key Findings\n1. **Strong Negative Association**: Delivery delays are strongly associated with lower customer review scores. Orders delivered late exhibit an average review score of 2.27 out of 5.00, compared to 4.29 for on-time deliveries (a difference of -2.02 points).\n2. **Substantial Spike in Negative Reviews**: The proportion of negative reviews (scores 1–2) rises sharply from 9.28% among on-time orders to 62.41% among late orders—an absolute increase of 53.13 percentage points (more than a 6.7-fold increase).\n3. **Severe Impact in Unknown / Undelivered Statuses**: Orders categorized as \"Not Eligible / Unknown\" demonstrate the poorest outcomes, with an average score of 1.76 and a negative review rate of 77.64%.\n\n---\n\n### Supporting Metrics\n\n| Delivery Group | Review Records | Unique Orders | Average Review Score | Negative Reviews (Count) | Negative Review Rate (%) |\n| :--- | :---: | :---: | :---: | :---: | :---: |\n| **On-time Delivery** | 89,944 | 89,443 | **4.29** | 8,346 | **9.28%** |\n| **Late Delivery** | 6,409 | 6,381 | **2.27** | 4,000 | **62.41%** |\n| **Not Eligible / Unknown** | 2,871 | 2,849 | **1.76** | 2,229 | **77.64%** |\n| **Total / Summary** | 99,224 | 98,673 | — | 14,575 | — |\n\n---\n\n### Potential Explanations\n* **Fulfillment Friction**: Missing promised delivery estimates disrupts customer expectations and triggers dissatisfaction regardless of item quality.\n* **Customer Review Triggers**: Customers experiencing delivery issues are substantially more motivated to leave feedback specifically to voice dissatisfaction or report logistics failures.\n* **Compounded Issues**: Delays may coincide with other operational problems (e.g., damaged transit, seller communication lapses, or lost packages in the unknown category).\n\n---\n\n### Data Limitations\n* **Association vs. Causation**: Observational metrics indicate an association between late delivery and lower scores, but correlation does not definitively prove causation without controlling for confounding variables (e.g., product defects, product category, seller rating, transit damage).\n* **Granular Score Breakdown**: The delivery-review dataset aggregates negative reviews (scores 1–2) and average scores, but does not provide granular score-by-score distributions (ratings 1 through 5 individually) by delivery segment.\n* **Unresolved / Unknown Deliveries**: 2,871 reviews belong to the \"Not Eligible / Unknown\" delivery segment, representing missing delivery timestamps, unfulfilled orders, or cancellations.\n\n---\n\n### Further Statistical Investigation Required\n* **Statistical Significance Testing**: A formal two-sample hypothesis test (e.g., Welch's t-test or Mann-Whitney U test) and a Chi-Square test of independence to confirm whether score differences and negative review proportions across delivery segments are statistically significant.\n* **Multivariate Regression / Control Modeling**: Controlling for covariates such as freight value, seller quality, product category, delivery distance, and delay severity (e.g., number of days delayed) to isolate the independent effect of delivery delay on customer ratings.",
+                    "extras": {
+                        "signature": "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"
+                    }
+                }
+            ],
+            "tool_call_count": 1
+        },
+        {
+            "agent": "statistical_analyst",
+            "objective": "Perform statistical hypothesis testing and correlation analysis to assess whether delivery delay is significantly associated with lower review scores.",
+            "datasets": [
+                "review_delivery"
+            ],
+            "tools_used": [
+                "run_descriptive_analysis",
+                "run_correlation_analysis",
+                "run_difference_confidence_interval",
+                "run_group_comparison",
+                "inspect_statistical_dataset"
+            ],
+            "tool_call_count": 5,
+            "findings": "# Statistical Investigation Report: Association Between Delivery Delay and Customer Review Scores\n\n---\n\n## 1. Research Question\nIs delivery delay significantly associated with lower customer review scores?\n\n---\n\n## 2. Dataset and Variables\n\n* **Dataset**: `review_delivery`\n* **Dataset Grain**: One row per review record ($N = 99,224$).\n* **Variables Evaluated**:\n  * `review_score` (Numeric / Ordinal rating: integers 1 to 5; $N = 99,224$, 0 missing).\n  * `is_late_delivery` (Boolean indicator: `True` for delayed orders, `False` for on-time orders; 2,871 records missing/unclassified).\n  * `delivery_days` (Numeric: duration in days from purchase to delivery; $N = 96,359$, 2,865 missing).\n\n---\n\n## 3. Descriptive Statistics\n\n* **Customer Review Score ($N = 99,224$)**:\n  * Mean: $4.0864$ ($SD = 1.3476$, Variance = $1.8160$)\n  * Median: $5.0000$ ($IQR = 1.0000$, 25th percentile = $4.0$, 75th percentile = $5.0$)\n  * Range: $4.0000$ (Min: $1.0$, Max: $5.0$)\n  * Skewness: $-1.3644$ (pronounced left skew)\n  * Kurtosis: $0.5077$\n\n* **Delivery Duration in Days ($N = 96,359$, Missing = $2,865$)**:\n  * Mean: $12.5234$ days ($SD = 9.4576$, Variance = $89.4456$)\n  * Median: $10.2119$ days ($IQR = 8.9238$, 25th percentile = $6.7636$, 75th percentile = $15.6874$)\n  * Range: $207.8183$ days (Min: $0.5334$, Max: $208.3518$)\n  * Skewness: $3.7696$ (pronounced right skew)\n  * Kurtosis: $38.2739$\n\n---\n\n## 4. Hypothesis Testing & Comparative Analysis\n\n### A. Independent Two-Group Comparison: Late vs. On-Time Deliveries\nTo test whether review ratings differ significantly between delayed deliveries (`is_late_delivery = True`) and on-time deliveries (`is_late_delivery = False`), a two-sided Mann-Whitney U test was performed due to the ordinal, non-normal nature of the ratings.\n\n* **Sample Sizes**:\n  * Group 1 (`is_late_delivery = True` / Delayed): $n_1 = 6,409$\n  * Group 2 (`is_late_delivery = False` / On-time): $n_2 = 89,944$\n* **Group Metrics**:\n  * Group 1 (Late): Mean = $2.2710$, Median = $1.0000$\n  * Group 2 (On-Time): Mean = $4.2900$, Median = $5.0000$\n* **Hypothesis Test Specification**:\n  * Alternative Hypothesis: Two-sided\n  * Significance Level ($\\alpha$): $0.05$\n  * Test Statistic ($U$): $104,406,954$\n  * $p$-value: $p < 0.001$ (reported as $0.0$ due to numerical underflow; null hypothesis rejected)\n* **Effect Size**:\n  * Cliff's Delta: $-0.6378$ (demonstrating a large negative effect size, confirming that delayed delivery scores are substantially lower than on-time delivery scores).\n\n### B. Difference Confidence Interval\nA Welch confidence interval was calculated for the mean difference in review scores between late and on-time deliveries:\n* **Mean Difference**: $-2.0190$ points\n* **Standard Error**: $0.0200$\n* **Degrees of Freedom**: $6,905.61$\n* **95% Confidence Interval**: $[-2.0582, -1.9798]$\n* **Interpretation**: We are 95% confident that the true population mean review score for delayed deliveries is between $1.9798$ and $2.0582$ points lower than for on-time deliveries.\n\n---\n\n## 5. Correlation Analysis: Delivery Duration vs. Review Scores\n\nTo evaluate whether the continuous duration of delivery is monotonically associated with customer ratings, a Spearman rank correlation was performed:\n\n* **Variables**: `delivery_days` vs. `review_score`\n* **Complete Observations**: $N = 96,359$\n* **Spearman Correlation Coefficient ($\\rho$)**: $-0.2344$\n* **Significance Level ($\\alpha$)**: $0.05$\n* **$p$-value**: $p < 0.001$ (reported as $0.0$ due to numerical underflow; statistically significant)\n* **Interpretation**: There is a statistically significant, negative monotonic relationship between the number of days taken to deliver an order and customer review ratings.\n\n---\n\n## 6. Assumption Checks and Data Limitations\n\n1. **Measurement Scale & Non-Normality**:\n   * Review scores are discrete ordinal ratings ($1$ to $5$) with strong negative skew ($-1.3644$).\n   * Delivery duration exhibits extreme right skew ($3.7696$) and heavy tails (kurtosis = $38.2739$).\n   * Parametric assumptions are violated; reliance on the non-parametric Mann-Whitney U test and Spearman rank correlation provides robust inference.\n2. **Dataset Grain and Independence Caveat**:\n   * The grain of the dataset is one row per review record. As flagged in dataset caveats, multiple review records may correspond to the same order or customer, which could introduce mild intra-cluster correlation and violate strict independent-observation assumptions.\n3. **Missing Data**:\n   * Of the total $99,224$ review records, $2,865$ records had missing delivery day durations and $2,871$ records lacked a definitive late delivery classification (orders unfulfilled, cancelled, or missing timestamps). These records were excluded from two-group comparisons and correlation tests.\n4. **Observational Nature and Confounding**:\n   * The analyzed data is strictly observational. While delivery delay shows a strong and statistically significant negative association with review ratings, this analysis does not control for confounding variables such as product quality defects, seller communication delays, item category, shipping distance, or transit damage. Causation cannot be inferred.\n\n---\n\n## 7. Conclusions\n\n* **Hypothesis Supported**: The null hypothesis of equal review scores between on-time and late delivery groups is rejected ($p < 0.001$). Delivery delays are significantly associated with lower review scores.\n* **Magnitude and Impact**: Late deliveries exhibit a median rating drop from $5.0$ to $1.0$ and a mean score drop of $-2.0190$ points ($95\\%\\text{ CI: } [-2.0582, -1.9798]$), with a large effect size (Cliff's $\\delta = -0.6378$).\n* **Monotonic Association**: Across all delivered orders, increasing transit days monotonically correlates with declining satisfaction scores ($\\rho = -0.2344, p < 0.001$)."
+        },
+        {
+            "agent": "report_generator",
+            "output": {
+                "report_title": "Evaluation of Delivery Delay and Customer Review Ratings",
+                "executive_summary": "This investigation evaluated whether delivery delay is associated with lower customer review scores. Based on observational review-record-level data, delivery delay exhibits a statistically significant negative association with customer review scores. Review records classified as late deliveries averaged a rating of 2.27 compared to 4.29 for on-time deliveries, reflecting an estimated group mean difference of -2.02 points. Within the late delivery segment, 62.41% of review records were negative (scores 1-2), compared to 9.28% within the on-time delivery segment. However, because on-time deliveries represent the vast majority of volume, on-time records still account for 8,346 negative reviews in absolute terms, compared to 4,000 negative reviews among late deliveries. While these findings demonstrate a strong negative association, the analysis is observational and does not establish a causal relationship or control for potential confounding variables.",
+                "key_findings": [
+                    {
+                        "title": "Review Score Differences Across Delivery Status",
+                        "finding": "Late deliveries averaged a review score of 2.27 across 6,409 review records (6,381 unique orders), whereas on-time deliveries averaged 4.29 across 89,944 review records (89,443 unique orders), representing an observed difference in group means of approximately -2.02 points.",
+                        "evidence_references": [
+                            "call_15897589426298143047",
+                            "call_18405023427703063509",
+                            "call_9859560556623987039"
+                        ]
+                    },
+                    {
+                        "title": "Within-Group Negative Review Proportions",
+                        "finding": "The proportion of negative review records (scores 1-2) within the late delivery group was 62.41% (4,000 of 6,409 records), compared to 9.28% (8,346 of 89,944 records) within the on-time delivery group.",
+                        "evidence_references": [
+                            "call_15897589426298143047"
+                        ]
+                    },
+                    {
+                        "title": "Review Ratings for Unclassified Delivery Records",
+                        "finding": "A group of 2,871 review records (2,849 unique orders) lacked definitive delivery timestamps and was classified as 'Not Eligible / Unknown'. This group had an average review score of 1.76, with 77.64% (2,229 records) rated as negative.",
+                        "evidence_references": [
+                            "call_15897589426298143047"
+                        ]
+                    },
+                    {
+                        "title": "Distributional Shift Between Delivery Groups",
+                        "finding": "A Mann-Whitney U test indicated a statistically significant difference between the distribution of review scores for late deliveries (median 1.0) and on-time deliveries (median 5.0), with Cliff's delta indicating substantial pairwise stochastic dominance.",
+                        "evidence_references": [
+                            "call_18405023427703063509"
+                        ]
+                    },
+                    {
+                        "title": "Correlation Between Delivery Duration and Ratings",
+                        "finding": "Delivery duration in days exhibited a statistically significant negative rank correlation with review scores across 96,359 observations.",
+                        "evidence_references": [
+                            "call_11914587573409685025"
+                        ]
+                    }
+                ],
+                "statistical_evidence": [
+                    {
+                        "analysis": "Two-Sided Mann-Whitney U Test (Late vs. On-time Deliveries)",
+                        "result": "Mann-Whitney U = 104,406,954.0, p < 0.001 (reported as 0.0 due to numerical underflow), alpha = 0.05, Cliff's delta = -0.6378. Group 1 (Late, n = 6,409): Mean = 2.2710, Median = 1.0. Group 2 (On-time, n = 89,944): Mean = 4.2900, Median = 5.0.",
+                        "interpretation": "The review score distribution for late deliveries is statistically significantly lower than that of on-time deliveries. Cliff's delta reflects that an observation drawn at random from the late delivery group has a lower score than one drawn from the on-time group more frequently than the reverse.",
+                        "evidence_references": [
+                            "call_18405023427703063509"
+                        ]
+                    },
+                    {
+                        "analysis": "Welch Difference Confidence Interval for Review Scores",
+                        "result": "Mean Difference = -2.0190 points, Standard Error = 0.0200, Degrees of Freedom = 6,905.61, 95% Confidence Interval = [-2.0582, -1.9798]. Group 1 Mean = 2.2710 (n = 6,409), Group 2 Mean = 4.2900 (n = 89,944).",
+                        "interpretation": "At a 95% confidence level, the estimated difference in mean review scores between late and on-time delivery records lies between -2.0582 and -1.9798 points.",
+                        "evidence_references": [
+                            "call_9859560556623987039"
+                        ]
+                    },
+                    {
+                        "analysis": "Spearman Rank Correlation Analysis",
+                        "result": "Spearman rho = -0.2344, p < 0.001 (reported as 0.0 due to numerical underflow), Sample Size N = 96,359, alpha = 0.05.",
+                        "interpretation": "There is a statistically significant, weak-to-moderate negative monotonic relationship between the total delivery duration in days and the customer review score.",
+                        "evidence_references": [
+                            "call_11914587573409685025"
+                        ]
+                    }
+                ],
+                "business_implications": [
+                    "Late delivery status is associated with an elevated concentration of low review scores, with 62.41% of late delivery reviews falling into the negative category (scores 1-2).",
+                    "Despite having a much lower rate of negative reviews (9.28%), on-time deliveries generated 8,346 negative review records due to high overall volume, compared to 4,000 negative records from late deliveries. This indicates that operational punctuality alone does not coincide with the absence of customer dissatisfaction.",
+                    "The 2,871 records lacking confirmed delivery milestone dates represent a distinct risk cluster, exhibiting the lowest average score (1.76) and highest negative review rate (77.64%), requiring targeted operational clarity.",
+                    "Because the data is observational, these relationships should not be interpreted as definitive causal proof that delivery delays directly generate negative ratings, as unmeasured factors such as item defects, packaging issues, or seller communication may also contribute."
+                ],
+                "recommendations": [
+                    {
+                        "priority": "high",
+                        "recommendation": "Investigate the root causes of negative reviews within on-time deliveries.",
+                        "rationale": "While late orders have a higher negative rate, on-time deliveries account for the absolute majority of negative reviews (8,346 vs. 4,000 records).",
+                        "evidence_references": [
+                            "call_15897589426298143047"
+                        ],
+                        "expected_outcome": "May identify non-logistical drivers of negative feedback, such as product quality discrepancies or packaging integrity issues."
+                    },
+                    {
+                        "priority": "medium",
+                        "recommendation": "Audit data pipelines and operational logs for the 'Not Eligible / Unknown' delivery records.",
+                        "rationale": "A group of 2,871 review records lacked milestone dates and exhibited a high negative review rate of 77.64% and an average score of 1.76.",
+                        "evidence_references": [
+                            "call_15897589426298143047"
+                        ],
+                        "expected_outcome": "Clarification on whether these records represent tracking transmission failures, cancellations, or lost shipments."
+                    },
+                    {
+                        "priority": "medium",
+                        "recommendation": "Conduct controlled multivariate studies or sentiment analysis on customer feedback text.",
+                        "rationale": "Current findings show a statistically significant association (Spearman rho = -0.2344, Cliff's delta = -0.6378) but cannot establish causality or control for confounding variables.",
+                        "evidence_references": [
+                            "call_18405023427703063509",
+                            "call_11914587573409685025"
+                        ],
+                        "expected_outcome": "Better understanding of whether delays directly trigger lower ratings or if other order attributes co-occur with delays."
+                    }
+                ],
+                "limitations": [
+                    "The analytical grain is at the review-record level (99,224 records across 98,673 unique orders); duplicate reviews for single orders may introduce minor intra-cluster correlation.",
+                    "The study design is strictly observational; confounding variables such as product category, seller responsiveness, item price, and product defects were not controlled for, precluding causal inferences.",
+                    "A total of 2,871 records lacked complete delivery milestone timestamps and were categorized as 'Not Eligible / Unknown', preventing their inclusion in delivery delay comparative testing without speculative classification.",
+                    "Review ratings are ordinal measures analyzed using both non-parametric methods and parametric mean comparisons, which assume continuous intervals."
+                ],
+                "conclusion": "The evidence demonstrates a clear, statistically significant negative association between delivery delays and customer review scores. Review records for late deliveries averaged 2.27 compared to 4.29 for on-time deliveries, with a higher proportion of negative reviews (62.41% vs. 9.28%). Additionally, delivery duration in days exhibits a negative monotonic correlation with review ratings. However, because on-time deliveries account for the majority of total negative reviews in absolute terms, and because observational data cannot establish causality, operational strategies should address both delivery timeliness and broader factors influencing customer satisfaction."
+            },
+            "invalid_references": []
+        }
+    ],
+    "completed_agents": [
+        "business_analyst",
+        "statistical_analyst",
+        "evidence_validator",
+        "report_generator"
+    ],
+    "evidence": [
+        {
+            "claim": "Delivery delays are strongly associated with lower customer review scores, with late deliveries averaging 2.27 versus 4.29 for on-time deliveries (mean difference of -2.02 points).",
+            "status": "supported",
+            "evidence": [
+                {
+                    "tool_call_id": "call_15897589426298143047",
+                    "tool_name": "get_review_delivery_relationship_tool",
+                    "supporting_detail": "Late delivery average review score is 2.27 across 6,409 review records; on-time delivery average review score is 4.29 across 89,944 review records."
+                },
+                {
+                    "tool_call_id": "call_18405023427703063509",
+                    "tool_name": "run_group_comparison",
+                    "supporting_detail": "Late delivery mean score is 2.2710 (median 1.0) versus on-time delivery mean score of 4.2900 (median 5.0)."
+                },
+                {
+                    "tool_call_id": "call_9859560556623987039",
+                    "tool_name": "run_difference_confidence_interval",
+                    "supporting_detail": "Welch mean difference is -2.0190 points with a 95% CI of [-2.0582, -1.9798]."
+                }
+            ],
+            "explanation": "The mean and median review ratings across delivery status groups, as well as the difference confidence interval, match the tool execution outputs precisely.",
+            "corrected_claim": null
+        },
+        {
+            "claim": "Negative review rates (scores 1-2) increase from 9.28% for on-time orders to 62.41% for late orders.",
+            "status": "supported",
+            "evidence": [
+                {
+                    "tool_call_id": "call_15897589426298143047",
+                    "tool_name": "get_review_delivery_relationship_tool",
+                    "supporting_detail": "On-time delivery negative review rate is 9.28% (8,346 / 89,944); late delivery negative review rate is 62.41% (4,000 / 6,409)."
+                }
+            ],
+            "explanation": "The percentage and counts of negative reviews are verified directly against the review delivery tool output.",
+            "corrected_claim": null
+        },
+        {
+            "claim": "The difference in review ratings between late and on-time deliveries is statistically significant with a large negative effect size.",
+            "status": "supported",
+            "evidence": [
+                {
+                    "tool_call_id": "call_18405023427703063509",
+                    "tool_name": "run_group_comparison",
+                    "supporting_detail": "Mann-Whitney U = 104,406,954, p < 0.001 (reported as 0.0 due to underflow), Cliff's delta = -0.6378."
+                }
+            ],
+            "explanation": "The non-parametric two-sided Mann-Whitney U test confirms that review ratings differ significantly between delayed and on-time deliveries, correctly accounting for non-normal ordinal data.",
+            "corrected_claim": null
+        },
+        {
+            "claim": "Delivery duration in days has a statistically significant negative monotonic correlation with customer review ratings.",
+            "status": "supported",
+            "evidence": [
+                {
+                    "tool_call_id": "call_11914587573409685025",
+                    "tool_name": "run_correlation_analysis",
+                    "supporting_detail": "Spearman rank correlation rho = -0.2344, p < 0.001 (reported as 0.0 due to underflow), N = 96,359."
+                }
+            ],
+            "explanation": "The non-parametric Spearman rank correlation correctly assesses the relationship between transit duration and rating scores without assuming normality.",
+            "corrected_claim": null
+        }
+    ],
+    "validation_results": [
+        {
+            "validation_status": "passed_with_warnings",
+            "numerical_accuracy": true,
+            "evidence_traceability": true,
+            "statistical_validity": true,
+            "grain_consistency": true,
+            "business_logic_validity": true,
+            "causal_language_validity": true,
+            "validated_claims": [
+                {
+                    "claim": "Delivery delays are strongly associated with lower customer review scores, with late deliveries averaging 2.27 versus 4.29 for on-time deliveries (mean difference of -2.02 points).",
+                    "status": "supported",
+                    "evidence": [
+                        {
+                            "tool_call_id": "call_15897589426298143047",
+                            "tool_name": "get_review_delivery_relationship_tool",
+                            "supporting_detail": "Late delivery average review score is 2.27 across 6,409 review records; on-time delivery average review score is 4.29 across 89,944 review records."
+                        },
+                        {
+                            "tool_call_id": "call_18405023427703063509",
+                            "tool_name": "run_group_comparison",
+                            "supporting_detail": "Late delivery mean score is 2.2710 (median 1.0) versus on-time delivery mean score of 4.2900 (median 5.0)."
+                        },
+                        {
+                            "tool_call_id": "call_9859560556623987039",
+                            "tool_name": "run_difference_confidence_interval",
+                            "supporting_detail": "Welch mean difference is -2.0190 points with a 95% CI of [-2.0582, -1.9798]."
+                        }
+                    ],
+                    "explanation": "The mean and median review ratings across delivery status groups, as well as the difference confidence interval, match the tool execution outputs precisely.",
+                    "corrected_claim": null
+                },
+                {
+                    "claim": "Negative review rates (scores 1-2) increase from 9.28% for on-time orders to 62.41% for late orders.",
+                    "status": "supported",
+                    "evidence": [
+                        {
+                            "tool_call_id": "call_15897589426298143047",
+                            "tool_name": "get_review_delivery_relationship_tool",
+                            "supporting_detail": "On-time delivery negative review rate is 9.28% (8,346 / 89,944); late delivery negative review rate is 62.41% (4,000 / 6,409)."
+                        }
+                    ],
+                    "explanation": "The percentage and counts of negative reviews are verified directly against the review delivery tool output.",
+                    "corrected_claim": null
+                },
+                {
+                    "claim": "The difference in review ratings between late and on-time deliveries is statistically significant with a large negative effect size.",
+                    "status": "supported",
+                    "evidence": [
+                        {
+                            "tool_call_id": "call_18405023427703063509",
+                            "tool_name": "run_group_comparison",
+                            "supporting_detail": "Mann-Whitney U = 104,406,954, p < 0.001 (reported as 0.0 due to underflow), Cliff's delta = -0.6378."
+                        }
+                    ],
+                    "explanation": "The non-parametric two-sided Mann-Whitney U test confirms that review ratings differ significantly between delayed and on-time deliveries, correctly accounting for non-normal ordinal data.",
+                    "corrected_claim": null
+                },
+                {
+                    "claim": "Delivery duration in days has a statistically significant negative monotonic correlation with customer review ratings.",
+                    "status": "supported",
+                    "evidence": [
+                        {
+                            "tool_call_id": "call_11914587573409685025",
+                            "tool_name": "run_correlation_analysis",
+                            "supporting_detail": "Spearman rank correlation rho = -0.2344, p < 0.001 (reported as 0.0 due to underflow), N = 96,359."
+                        }
+                    ],
+                    "explanation": "The non-parametric Spearman rank correlation correctly assesses the relationship between transit duration and rating scores without assuming normality.",
+                    "corrected_claim": null
+                }
+            ],
+            "rejected_claims": [],
+            "warnings": [
+                "Dataset grain is review-level (99,224 review records across 98,673 unique orders). A small proportion of orders have duplicate reviews, which may introduce minor intra-cluster correlation.",
+                "2,871 records lack definitive delivery timestamps ('Not Eligible / Unknown') and were appropriately excluded from comparative delivery delay testing, but should not be conflated with confirmed delivered orders.",
+                "The analysis is strictly observational; delivery delays correlate strongly with lower review ratings, but confounding variables (such as item quality, seller communication, and freight damage) were not controlled for, so causality cannot be inferred."
+            ],
+            "corrections": [],
+            "missing_evidence": [],
+            "feedback": "All analytical and statistical claims are fully traceable, numerically accurate, and statistically sound. Both analysts adhered to non-causal language and accurately represented p-values below underflow thresholds as p < 0.001. Findings are validated to proceed to report generation with the noted observational and dataset grain caveats."
+        }
+    ],
+    "validation_status": "passed_with_warnings",
+    "validation_feedback": "All analytical and statistical claims are fully traceable, numerically accurate, and statistically sound. Both analysts adhered to non-causal language and accurately represented p-values below underflow thresholds as p < 0.001. Findings are validated to proceed to report generation with the noted observational and dataset grain caveats.",
+    "errors": [],
+    "retry_count": 0,
+    "max_retries": 2,
+    "iteration_count": 1,
+    "max_iterations": 12,
+    "needs_clarification": false,
+    "clarification_question": "",
+    "execution_status": "completed",
+    "final_answer": "{\n  \"report_title\": \"Evaluation of Delivery Delay and Customer Review Ratings\",\n  \"executive_summary\": \"This investigation evaluated whether delivery delay is associated with lower customer review scores. Based on observational review-record-level data, delivery delay exhibits a statistically significant negative association with customer review scores. Review records classified as late deliveries averaged a rating of 2.27 compared to 4.29 for on-time deliveries, reflecting an estimated group mean difference of -2.02 points. Within the late delivery segment, 62.41% of review records were negative (scores 1-2), compared to 9.28% within the on-time delivery segment. However, because on-time deliveries represent the vast majority of volume, on-time records still account for 8,346 negative reviews in absolute terms, compared to 4,000 negative reviews among late deliveries. While these findings demonstrate a strong negative association, the analysis is observational and does not establish a causal relationship or control for potential confounding variables.\",\n  \"key_findings\": [\n    {\n      \"title\": \"Review Score Differences Across Delivery Status\",\n      \"finding\": \"Late deliveries averaged a review score of 2.27 across 6,409 review records (6,381 unique orders), whereas on-time deliveries averaged 4.29 across 89,944 review records (89,443 unique orders), representing an observed difference in group means of approximately -2.02 points.\",\n      \"evidence_references\": [\n        \"call_15897589426298143047\",\n        \"call_18405023427703063509\",\n        \"call_9859560556623987039\"\n      ]\n    },\n    {\n      \"title\": \"Within-Group Negative Review Proportions\",\n      \"finding\": \"The proportion of negative review records (scores 1-2) within the late delivery group was 62.41% (4,000 of 6,409 records), compared to 9.28% (8,346 of 89,944 records) within the on-time delivery group.\",\n      \"evidence_references\": [\n        \"call_15897589426298143047\"\n      ]\n    },\n    {\n      \"title\": \"Review Ratings for Unclassified Delivery Records\",\n      \"finding\": \"A group of 2,871 review records (2,849 unique orders) lacked definitive delivery timestamps and was classified as 'Not Eligible / Unknown'. This group had an average review score of 1.76, with 77.64% (2,229 records) rated as negative.\",\n      \"evidence_references\": [\n        \"call_15897589426298143047\"\n      ]\n    },\n    {\n      \"title\": \"Distributional Shift Between Delivery Groups\",\n      \"finding\": \"A Mann-Whitney U test indicated a statistically significant difference between the distribution of review scores for late deliveries (median 1.0) and on-time deliveries (median 5.0), with Cliff's delta indicating substantial pairwise stochastic dominance.\",\n      \"evidence_references\": [\n        \"call_18405023427703063509\"\n      ]\n    },\n    {\n      \"title\": \"Correlation Between Delivery Duration and Ratings\",\n      \"finding\": \"Delivery duration in days exhibited a statistically significant negative rank correlation with review scores across 96,359 observations.\",\n      \"evidence_references\": [\n        \"call_11914587573409685025\"\n      ]\n    }\n  ],\n  \"statistical_evidence\": [\n    {\n      \"analysis\": \"Two-Sided Mann-Whitney U Test (Late vs. On-time Deliveries)\",\n      \"result\": \"Mann-Whitney U = 104,406,954.0, p < 0.001 (reported as 0.0 due to numerical underflow), alpha = 0.05, Cliff's delta = -0.6378. Group 1 (Late, n = 6,409): Mean = 2.2710, Median = 1.0. Group 2 (On-time, n = 89,944): Mean = 4.2900, Median = 5.0.\",\n      \"interpretation\": \"The review score distribution for late deliveries is statistically significantly lower than that of on-time deliveries. Cliff's delta reflects that an observation drawn at random from the late delivery group has a lower score than one drawn from the on-time group more frequently than the reverse.\",\n      \"evidence_references\": [\n        \"call_18405023427703063509\"\n      ]\n    },\n    {\n      \"analysis\": \"Welch Difference Confidence Interval for Review Scores\",\n      \"result\": \"Mean Difference = -2.0190 points, Standard Error = 0.0200, Degrees of Freedom = 6,905.61, 95% Confidence Interval = [-2.0582, -1.9798]. Group 1 Mean = 2.2710 (n = 6,409), Group 2 Mean = 4.2900 (n = 89,944).\",\n      \"interpretation\": \"At a 95% confidence level, the estimated difference in mean review scores between late and on-time delivery records lies between -2.0582 and -1.9798 points.\",\n      \"evidence_references\": [\n        \"call_9859560556623987039\"\n      ]\n    },\n    {\n      \"analysis\": \"Spearman Rank Correlation Analysis\",\n      \"result\": \"Spearman rho = -0.2344, p < 0.001 (reported as 0.0 due to numerical underflow), Sample Size N = 96,359, alpha = 0.05.\",\n      \"interpretation\": \"There is a statistically significant, weak-to-moderate negative monotonic relationship between the total delivery duration in days and the customer review score.\",\n      \"evidence_references\": [\n        \"call_11914587573409685025\"\n      ]\n    }\n  ],\n  \"business_implications\": [\n    \"Late delivery status is associated with an elevated concentration of low review scores, with 62.41% of late delivery reviews falling into the negative category (scores 1-2).\",\n    \"Despite having a much lower rate of negative reviews (9.28%), on-time deliveries generated 8,346 negative review records due to high overall volume, compared to 4,000 negative records from late deliveries. This indicates that operational punctuality alone does not coincide with the absence of customer dissatisfaction.\",\n    \"The 2,871 records lacking confirmed delivery milestone dates represent a distinct risk cluster, exhibiting the lowest average score (1.76) and highest negative review rate (77.64%), requiring targeted operational clarity.\",\n    \"Because the data is observational, these relationships should not be interpreted as definitive causal proof that delivery delays directly generate negative ratings, as unmeasured factors such as item defects, packaging issues, or seller communication may also contribute.\"\n  ],\n  \"recommendations\": [\n    {\n      \"priority\": \"high\",\n      \"recommendation\": \"Investigate the root causes of negative reviews within on-time deliveries.\",\n      \"rationale\": \"While late orders have a higher negative rate, on-time deliveries account for the absolute majority of negative reviews (8,346 vs. 4,000 records).\",\n      \"evidence_references\": [\n        \"call_15897589426298143047\"\n      ],\n      \"expected_outcome\": \"May identify non-logistical drivers of negative feedback, such as product quality discrepancies or packaging integrity issues.\"\n    },\n    {\n      \"priority\": \"medium\",\n      \"recommendation\": \"Audit data pipelines and operational logs for the 'Not Eligible / Unknown' delivery records.\",\n      \"rationale\": \"A group of 2,871 review records lacked milestone dates and exhibited a high negative review rate of 77.64% and an average score of 1.76.\",\n      \"evidence_references\": [\n        \"call_15897589426298143047\"\n      ],\n      \"expected_outcome\": \"Clarification on whether these records represent tracking transmission failures, cancellations, or lost shipments.\"\n    },\n    {\n      \"priority\": \"medium\",\n      \"recommendation\": \"Conduct controlled multivariate studies or sentiment analysis on customer feedback text.\",\n      \"rationale\": \"Current findings show a statistically significant association (Spearman rho = -0.2344, Cliff's delta = -0.6378) but cannot establish causality or control for confounding variables.\",\n      \"evidence_references\": [\n        \"call_18405023427703063509\",\n        \"call_11914587573409685025\"\n      ],\n      \"expected_outcome\": \"Better understanding of whether delays directly trigger lower ratings or if other order attributes co-occur with delays.\"\n    }\n  ],\n  \"limitations\": [\n    \"The analytical grain is at the review-record level (99,224 records across 98,673 unique orders); duplicate reviews for single orders may introduce minor intra-cluster correlation.\",\n    \"The study design is strictly observational; confounding variables such as product category, seller responsiveness, item price, and product defects were not controlled for, precluding causal inferences.\",\n    \"A total of 2,871 records lacked complete delivery milestone timestamps and were categorized as 'Not Eligible / Unknown', preventing their inclusion in delivery delay comparative testing without speculative classification.\",\n    \"Review ratings are ordinal measures analyzed using both non-parametric methods and parametric mean comparisons, which assume continuous intervals.\"\n  ],\n  \"conclusion\": \"The evidence demonstrates a clear, statistically significant negative association between delivery delays and customer review scores. Review records for late deliveries averaged 2.27 compared to 4.29 for on-time deliveries, with a higher proportion of negative reviews (62.41% vs. 9.28%). Additionally, delivery duration in days exhibits a negative monotonic correlation with review ratings. However, because on-time deliveries account for the majority of total negative reviews in absolute terms, and because observational data cannot establish causality, operational strategies should address both delivery timeliness and broader factors influencing customer satisfaction.\"\n}"
+}

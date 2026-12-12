@@ -1,0 +1,47 @@
+{
+    "user_query": "Why are customers giving low ratings?",
+    "messages": [
+        {
+            "type": "human",
+            "data": {
+                "content": "Why are customers giving low ratings?",
+                "additional_kwargs": {},
+                "response_metadata": {},
+                "type": "human",
+                "name": null,
+                "id": null
+            }
+        }
+    ],
+    "intent": "",
+    "execution_plan": [],
+    "active_agents": [],
+    "current_agent": "supervisor",
+    "next_agent": "END",
+    "current_task": {},
+    "selected_tool_categories": [],
+    "selected_datasets": [],
+    "data_caveats": [],
+    "tool_calls": [],
+    "tool_results": [],
+    "agent_outputs": [],
+    "completed_agents": [],
+    "evidence": [],
+    "validation_results": [],
+    "validation_status": "pending",
+    "validation_feedback": "",
+    "errors": [
+        {
+            "agent": "supervisor",
+            "error": "[Errno 11001] getaddrinfo failed"
+        }
+    ],
+    "retry_count": 0,
+    "max_retries": 2,
+    "iteration_count": 0,
+    "max_iterations": 12,
+    "needs_clarification": false,
+    "clarification_question": "",
+    "execution_status": "failed",
+    "final_answer": ""
+}

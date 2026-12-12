@@ -1,0 +1,131 @@
+{
+    "validation_results": [
+        {
+            "validation_status": "failed",
+            "numerical_accuracy": false,
+            "evidence_traceability": false,
+            "statistical_validity": true,
+            "grain_consistency": true,
+            "business_logic_validity": true,
+            "causal_language_validity": true,
+            "validated_claims": [
+                {
+                    "claim": "Customers receiving orders late had an average review score of 2.27 compared to 4.29 for on-time deliveries, reflecting a statistically significant negative difference of ~2.02 stars (95% CI [-2.06, -1.98]).",
+                    "status": "supported",
+                    "evidence": [
+                        {
+                            "tool_call_id": "call_11305064578577599870",
+                            "tool_name": "run_group_comparison",
+                            "supporting_detail": "Late delivery mean = 2.2710, On-time mean = 4.2899, Mann-Whitney U = 104,406,954, p < 0.001, Cliff's delta = -0.6378."
+                        },
+                        {
+                            "tool_call_id": "call_11305064578577600383",
+                            "tool_name": "run_difference_confidence_interval",
+                            "supporting_detail": "Mean difference = -2.0190, SE = 0.0200, 95% CI [-2.0582, -1.9798]."
+                        }
+                    ],
+                    "explanation": "Directly verified against successful statistical tool results for group comparison and Welch confidence interval.",
+                    "corrected_claim": null
+                },
+                {
+                    "claim": "Median review score drops from 5.0 for on-time orders to 1.0 for late deliveries, showing a large negative effect size (Cliff's delta = -0.638).",
+                    "status": "supported",
+                    "evidence": [
+                        {
+                            "tool_call_id": "call_11305064578577599870",
+                            "tool_name": "run_group_comparison",
+                            "supporting_detail": "group1_median (True) = 1.0, group2_median (False) = 5.0, Cliff's delta = -0.6377595."
+                        }
+                    ],
+                    "explanation": "Mann-Whitney U group comparison successfully computed group medians and Cliff's delta.",
+                    "corrected_claim": null
+                }
+            ],
+            "rejected_claims": [
+                {
+                    "claim": "Overall low ratings (scores 1 and 2) constitute 14.69% of all reviews (14,575 records), with 1-star reviews accounting for 11,424 records (11.51%).",
+                    "status": "unsupported",
+                    "evidence": [],
+                    "explanation": "The underlying tool calls ('get_review_score_distribution_tool' and 'get_review_analytics_summary_tool') are listed under failed tool results and lack successful tool call IDs.",
+                    "corrected_claim": "Review score distribution metrics cannot be certified until 'get_review_score_distribution_tool' and 'get_review_analytics_summary_tool' execute successfully."
+                },
+                {
+                    "claim": "8,346 out of 14,575 negative reviews (57.26%) occurred on on-time deliveries, and late deliveries had a 62.41% negative review rate.",
+                    "status": "unsupported",
+                    "evidence": [],
+                    "explanation": "Derived from 'get_review_delivery_relationship_tool', which is logged under failed_tool_results and not included in successful tool results.",
+                    "corrected_claim": "The exact count and percentage of negative reviews among on-time deliveries requires successful execution of review delivery relationship tooling."
+                },
+                {
+                    "claim": "Orders in the 'Not Eligible / Unknown' delivery category comprised 2,871 records with an average review score of 1.76 and a 77.64% negative review rate.",
+                    "status": "unsupported",
+                    "evidence": [],
+                    "explanation": "This metric originates from 'get_review_delivery_relationship_tool', which failed execution.",
+                    "corrected_claim": "Metrics for the unfulfilled/unknown delivery category are currently unverified due to tool failure."
+                },
+                {
+                    "claim": "The marketplace late delivery rate is 6.77% across 6,534 late orders, with an average delivery duration of 12.56 days and a 0.63% cancellation rate.",
+                    "status": "unsupported",
+                    "evidence": [],
+                    "explanation": "'get_marketplace_overview' tool execution failed and is recorded in failed_tool_results.",
+                    "corrected_claim": "Marketplace operational fulfillment KPIs cannot be validated until 'get_marketplace_overview' executes successfully."
+                }
+            ],
+            "warnings": [
+                "All four Business Analyst tool executions are categorized in failed_tool_results and lacked tool_call_id mappings in tool_calls, making their outputs unverifiable against successful execution logs.",
+                "Spearman rank correlation between transit duration ('delivery_days') and 'review_score' failed due to a database SSL connection drop."
+            ],
+            "corrections": [
+                "Re-run all business analyst tools ('get_review_score_distribution_tool', 'get_review_delivery_relationship_tool', 'get_review_analytics_summary_tool', 'get_marketplace_overview') and capture successful tool execution outputs with valid tool call IDs.",
+                "Re-run 'run_correlation_analysis' to statistically evaluate continuous lead time vs. review score."
+            ],
+            "missing_evidence": [
+                "Verified review score distribution data across score levels 1 through 5.",
+                "Verified breakdown of negative reviews across on-time, late, and unfulfilled delivery categories.",
+                "Verified marketplace-level fulfillment metrics (total orders, late order count, delivery days, cancellation rate)."
+            ],
+            "feedback": "Validation failed because all Business Analyst tool results are located in failed_tool_results, leaving core distribution, volume, and marketplace claims unsupported by successful tool executions. While the Statistical Analyst's group comparisons and confidence intervals succeeded, the broader investigation cannot be approved without successful re-execution of the business analyst tools."
+        }
+    ],
+    "validation_status": "failed",
+    "validation_feedback": "Validation failed because all Business Analyst tool results are located in failed_tool_results, leaving core distribution, volume, and marketplace claims unsupported by successful tool executions. While the Statistical Analyst's group comparisons and confidence intervals succeeded, the broader investigation cannot be approved without successful re-execution of the business analyst tools.",
+    "evidence": [
+        {
+            "claim": "Customers receiving orders late had an average review score of 2.27 compared to 4.29 for on-time deliveries, reflecting a statistically significant negative difference of ~2.02 stars (95% CI [-2.06, -1.98]).",
+            "status": "supported",
+            "evidence": [
+                {
+                    "tool_call_id": "call_11305064578577599870",
+                    "tool_name": "run_group_comparison",
+                    "supporting_detail": "Late delivery mean = 2.2710, On-time mean = 4.2899, Mann-Whitney U = 104,406,954, p < 0.001, Cliff's delta = -0.6378."
+                },
+                {
+                    "tool_call_id": "call_11305064578577600383",
+                    "tool_name": "run_difference_confidence_interval",
+                    "supporting_detail": "Mean difference = -2.0190, SE = 0.0200, 95% CI [-2.0582, -1.9798]."
+                }
+            ],
+            "explanation": "Directly verified against successful statistical tool results for group comparison and Welch confidence interval.",
+            "corrected_claim": null
+        },
+        {
+            "claim": "Median review score drops from 5.0 for on-time orders to 1.0 for late deliveries, showing a large negative effect size (Cliff's delta = -0.638).",
+            "status": "supported",
+            "evidence": [
+                {
+                    "tool_call_id": "call_11305064578577599870",
+                    "tool_name": "run_group_comparison",
+                    "supporting_detail": "group1_median (True) = 1.0, group2_median (False) = 5.0, Cliff's delta = -0.6377595."
+                }
+            ],
+            "explanation": "Mann-Whitney U group comparison successfully computed group medians and Cliff's delta.",
+            "corrected_claim": null
+        }
+    ],
+    "completed_agents": [
+        "evidence_validator"
+    ],
+    "current_agent": "evidence_validator",
+    "next_agent": "supervisor",
+    "execution_status": "running"
+}

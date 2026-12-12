@@ -1,0 +1,19 @@
+{
+    "user_query": "Test query",
+    "current_agent": "report_generator",
+    "execution_status": "completed",
+    "validation_status": "passed",
+    "completed_agents": [
+        "business_analyst",
+        "statistical_analyst",
+        "evidence_validator",
+        "report_generator"
+    ],
+    "tool_calls": [],
+    "tool_results": [],
+    "errors": [],
+    "final_answer": {
+        "report_title": "Sample Report",
+        "executive_summary": "Test summary"
+    }
+}

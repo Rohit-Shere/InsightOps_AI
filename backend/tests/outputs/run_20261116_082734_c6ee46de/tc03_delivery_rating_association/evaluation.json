@@ -1,0 +1,40 @@
+{
+    "test_id": "TC03_delivery_rating_association",
+    "query": "Is delivery delay associated with lower review scores?",
+    "test_outcome": "passed",
+    "checks": {
+        "execution_completed": true,
+        "validation_passed": true,
+        "report_generated": true,
+        "required_sections_present": true,
+        "no_unhandled_exception": true
+    },
+    "expected_report_sections": [
+        "executive_summary",
+        "key_findings",
+        "statistical_evidence",
+        "conclusion"
+    ],
+    "actual_report_sections": [
+        "report_title",
+        "executive_summary",
+        "key_findings",
+        "statistical_evidence",
+        "business_implications",
+        "recommendations",
+        "limitations",
+        "conclusion"
+    ],
+    "missing_report_sections": [],
+    "execution_status": "completed",
+    "validation_status": "passed_with_warnings",
+    "completed_agents": [
+        "business_analyst",
+        "statistical_analyst",
+        "evidence_validator",
+        "report_generator"
+    ],
+    "tool_call_count": 6,
+    "tool_result_count": 6,
+    "exception": null
+}

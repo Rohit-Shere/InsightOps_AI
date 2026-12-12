@@ -1,0 +1,25 @@
+{
+    "run_id": "20261116_082003_3f30fcfc",
+    "test_id": "TC02_review_distribution",
+    "query": "What is the overall distribution of review scores?",
+    "started_at": "2026-11-16T08:18:54.049766+00:00",
+    "finished_at": "2026-11-16T08:20:03.921100+00:00",
+    "duration_seconds": 69.871334,
+    "execution_status": "completed",
+    "validation_status": "passed",
+    "completed_agents": [
+        "business_analyst",
+        "evidence_validator",
+        "report_generator"
+    ],
+    "active_agents": [
+        "business_analyst",
+        "evidence_validator",
+        "report_generator"
+    ],
+    "tool_call_count": 2,
+    "tool_result_count": 2,
+    "error_count": 0,
+    "exception": null,
+    "test_outcome": "passed"
+}
